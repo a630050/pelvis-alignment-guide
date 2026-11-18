@@ -24,6 +24,8 @@ if (typeof THREE !== 'undefined' && typeof THREE.GLTFLoader === 'undefined') {
 }
 </script>
 <script src="pelvis_model.js"></script>
+<link rel="stylesheet" href="stance.css">
+<script defer src="stance.js"></script>
 <style>
 :root {
   --sp-1: 4px;
@@ -927,13 +929,15 @@ footer {
 
   <div class="header-nav-row">
     <nav class="nav-tabs">
-      <button class="nav-btn active" onclick="switchSlide(0)" title="核心原理與力學"><span class="kbd">F1</span> 核心原理</button>
-      <button class="nav-btn" onclick="switchSlide(1)" title="五體投地俯臥評估"><span class="kbd">F2</span> 俯臥評估</button>
-      <button class="nav-btn" onclick="switchSlide(2)" title="3D骨盆結構與歪斜"><span class="kbd">F3</span> 3D骨盆</button>
-      <button class="nav-btn" onclick="switchSlide(3)" title="推髖關節五大重點"><span class="kbd">F4</span> 五大重點</button>
+      <!-- NOTE: 按鈕順序須與下方 slide-section 的 DOM 順序一致；section id 保留原編號以沿用既有 CSS -->
+      <button class="nav-btn active" onclick="switchSlide(0)" title="課堂圖庫與影片"><span class="kbd">F1</span> 圖庫影片</button>
+      <button class="nav-btn" onclick="switchSlide(1)" title="3D骨盆結構與歪斜"><span class="kbd">F2</span> 3D骨盆</button>
+      <button class="nav-btn" onclick="switchSlide(2)" title="推髖關節五大重點"><span class="kbd">F3</span> 五大重點</button>
+      <button class="nav-btn" onclick="switchSlide(3)" title="推髖三要則與心法"><span class="kbd">F4</span> 三要則</button>
       <button class="nav-btn" onclick="switchSlide(4)" title="薦髂三角與骨縫探查"><span class="kbd">F5</span> 薦髂三角</button>
-      <button class="nav-btn" onclick="switchSlide(5)" title="推髖三要則與心法"><span class="kbd">F6</span> 三要則</button>
-      <button class="nav-btn" onclick="switchSlide(6)" title="課堂圖庫與影片"><span class="kbd">F7</span> 圖庫影片</button>
+      <button class="nav-btn" onclick="switchSlide(5)" title="核心原理與力學"><span class="kbd">F6</span> 核心原理</button>
+      <button class="nav-btn" onclick="switchSlide(6)" title="施作者站姿對比"><span class="kbd">F7</span> 站姿對比</button>
+      <button class="nav-btn" onclick="switchSlide(7)" title="五體投地俯臥評估"><span class="kbd">F8</span> 俯臥評估</button>
     </nav>
   </div>
 </header>
@@ -941,177 +945,63 @@ footer {
 <!-- 主視窗投影片區 -->
 <main>
 
-  <!-- Slide 0: 核心原理與力學 -->
-  <section class="slide-section active" id="slide-0">
+  <!-- Slide 6: 課堂原始圖庫與參考影片 -->
+  <section class="slide-section active" id="slide-6">
     <div class="content-grid-2">
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">💡 何訓誠老師「推髖法」核心正骨理念</div>
-          <div class="panel-tag">歲末示範講解</div>
-        </div>
-        
-        <div class="concept-card active-point" onclick="callSpotlight('concept')">
-          <div class="card-number">01</div>
-          <div class="concept-title"><span class="tag-num">法</span> 推動鬆動・順勢正骨</div>
-          <div class="concept-desc">
-            推髖法並非以死力硬扳骨骼，而是透過於髖部幾個關鍵結構點（髂脊、大轉子、坐骨、髂後上/下脊）精確施力，<span class="highlight-text">推開關節間隙、鬆解緊張筋膜與深層筋結</span>，讓錯位骨盆順應人體力學自然歸位。
-          </div>
+          <div class="panel-title">📚 整復課堂原始講義與照片素材 (點擊看大圖)</div>
+          <div class="panel-tag">素材庫共 12 張</div>
         </div>
 
-        <div class="concept-card" onclick="callSpotlight('physics')">
-          <div class="card-number">02</div>
-          <div class="concept-title"><span class="tag-num">理</span> 牛頓第三運動定律（作用力與反作用力）</div>
-          <div class="concept-desc">
-            人體骨盆因跌撞摔擊（如影片中所述之舊傷、骨盆板塊擠壓）產生錯位，整復推髖時運用<span class="cyan-text">物理反方向推力順勢回推</span>，在骨骼承受力的反方向建立施力動能，以柔克剛化解卡鎖。
-          </div>
-        </div>
-
-        <div class="concept-card">
-          <div class="card-number">03</div>
-          <div class="concept-title"><span class="tag-num">技</span> 核心動能前送・手臂打直為槓桿</div>
-          <div class="concept-desc">
-            施術者站姿步伐必須扎穩，<span class="highlight-text">手肘務必打直</span>形成剛性槓桿，嚴禁單靠手臂肌肉或手腕死推。出力完全源自於施術者身體核心重心的輕柔前送（形成支點、施力點、受力點的完整動力鏈），保護施術者關節不勞損。
-          </div>
-        </div>
-
-        <div class="concept-card">
-          <div class="card-number">04</div>
-          <div class="concept-title"><span class="tag-num">心</span> 身體與骨骼對話・感受律動</div>
-          <div class="concept-desc">
-            推動時保持輕柔緩慢，用心感受患者關節共振與筋膜呼吸。當關節間隙被推開時，骨盆運動律動會由「緊繃卡住」轉為「滑順輕盈」，切忌過猛用力引起患者肌肉反射性防禦對抗。
-          </div>
+        <div class="media-gallery" id="gallery-container">
+          <!-- 動態載入圖片 -->
         </div>
       </div>
 
-      <div class="panel" style="background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); align-items: center; justify-content: center; text-align: center;">
-        <div style="font-size: 18px; color: var(--accent-cyan); font-weight: 700; margin-bottom: 12px; letter-spacing: 2px;">現場示範核心架構</div>
-        <div style="font-size: 38px; font-weight: 800; color: #fff; line-height: 1.4; margin-bottom: 24px;">
-          髖為底座・脊柱中樑<br>
-          <span style="color: var(--accent-gold);">一推鬆動・筋骨合槽</span>
-        </div>
-        
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 460px; text-align: left;">
-          <div style="background: rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--accent-gold);">
-            <div style="color: var(--accent-gold); font-weight: 700; font-size: 18px;">三點支撐架構</div>
-            <div style="color: var(--text-muted); font-size: 16px; margin-top: 4px;">支點、施力點、受力點形成穩固力矩</div>
-          </div>
-          <div style="background: rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--accent-cyan);">
-            <div style="color: var(--accent-cyan); font-weight: 700; font-size: 18px;">動態回饋監測</div>
-            <div style="color: var(--text-muted); font-size: 16px; margin-top: 4px;">隨時觀察腳跟對稱、臀型與呼吸</div>
-          </div>
-        </div>
-
-        <div style="margin-top: 30px; display: flex; gap: 14px;">
-          <button class="action-btn hotkey-prompt" style="padding: 12px 24px; font-size: 18px;" onclick="switchSlide(2)">👉 進入 3D 骨盆力學模擬</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 1: 五體投地俯臥評估法 -->
-  <section class="slide-section" id="slide-1">
-    <div class="content-grid-2">
-      <div class="panel">
+      <div class="panel" style="background: rgba(15, 23, 42, 0.95);">
         <div class="panel-header">
-          <div class="panel-title">👁️ 俯臥望診——「五體投地」評估法</div>
-          <div class="panel-tag">精準觸診前必備</div>
+          <div class="panel-title">🎬 參考課程教學影片（薦髂關節調理復位）</div>
+          <div class="panel-tag">YouTube 影片</div>
         </div>
 
-        <p style="color: var(--text-muted); font-size: 17px; margin-bottom: 16px; line-height: 1.6;">
-          患者自然放鬆趴在整復床上，不刻意擺正。此時身體呈現最真實的失衡歪斜狀態，從頭到腳觀察五大連鎖指標：
-        </p>
-
-        <div class="concept-card">
-          <div class="card-number">1</div>
-          <div class="concept-title"><span class="tag-num">1</span> 身體中軸線偏斜</div>
-          <div class="concept-desc">整復床為固定基準，觀察脊柱與軀幹是否偏離床台中軸線（影片示範個案向左傾斜達 15 度）。</div>
-        </div>
-
-        <div class="concept-card">
-          <div class="card-number">2</div>
-          <div class="concept-title"><span class="tag-num">2</span> 腳跟與小腿側傾外翻</div>
-          <div class="concept-desc">雙腳腳跟未平行，單側腳跟向外側傾斜，帶動整隻小腿與足踝旋轉，反映髖關節深層卡住。</div>
-        </div>
-
-        <div class="concept-card">
-          <div class="card-number">3</div>
-          <div class="concept-title"><span class="tag-num">3</span> 臀部兩側外形對比：月餅 vs 小籠包</div>
-          <div class="concept-desc">
-            <span class="highlight-text">「月餅面」</span>：受擠壓頂高、大面積平坦隆起（受撞擊板塊上移）；<br>
-            <span class="cyan-text">「小籠包面」</span>：圓潤凸起飽滿。此形狀能判定受傷摔撞機制與施力先後順序。
+        <div style="position: relative; border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-bottom: 16px; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+          <!-- 離線高解析度縮圖與播放按鈕卡片 -->
+          <div style="position: relative; width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            <img src="整復/youtube_thumb.jpg" onerror="this.onerror=null; this.src='youtube_thumb.jpg';" 
+                 alt="何訓誠老師教學影片縮圖" 
+                 style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.78);">
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(10,14,23,0.85) 100%);"></div>
+            
+            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
+               style="position: absolute; display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.25s;">
+              <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #b91c1c); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(239,68,68,0.7); margin-bottom: 10px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+              <div style="background: rgba(15,23,42,0.88); border: 1px solid var(--accent-gold); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                ▶️ 前往 YouTube 觀看高清完整課程
+              </div>
+            </a>
+          </div>
+          <div style="padding: 10px 14px; background: rgba(15, 23, 42, 0.95); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-color);">
+            <span style="font-size: 15px; color: var(--text-muted);">💡 雙擊 HTML 離線環境專用外鏈播放（避免瀏覽器沙盒限制）</span>
+            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
+               style="color: var(--accent-cyan); font-size: 15px; text-decoration: underline; font-weight: 600;">
+              在新視窗開啟 ↗
+            </a>
           </div>
         </div>
 
-        <div class="concept-card">
-          <div class="card-number">4</div>
-          <div class="concept-title"><span class="tag-num">4</span> 骨盆大轉子跑位與連鎖長短腳</div>
-          <div class="concept-desc">大轉子外突或上提，導致下肢骨架被動牽拉，俯臥時兩腳腳後跟高低落差（相差二至三指）。</div>
-        </div>
-
-        <div class="concept-card">
-          <div class="card-number">5</div>
-          <div class="concept-title"><span class="tag-num">5</span> 肩胛骨高低差與頸椎代償線</div>
-          <div class="concept-desc">骨盆側傾必引發上身代償，左骨盆上提常伴隨左肩胛骨頂起、高低肩，甚至後頸髮際連線傾斜。</div>
-        </div>
-      </div>
-
-      <div class="panel" style="background: rgba(15, 23, 42, 0.95); justify-content: space-around;">
-        <div style="text-align: center;">
-          <div style="font-size: 22px; font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">全身骨架骨盆連鎖代償示意圖</div>
-          <div style="font-size: 16px; color: var(--text-muted);">骨盆歪斜不是局部問題，而是牽一髮動全身的整體力學失衡</div>
-        </div>
-
-        <!-- SVG 示意全身連鎖代償 -->
-        <svg viewBox="0 0 420 480" style="max-height: 380px; width: 100%; margin: 10px auto;">
-          <defs>
-            <style>
-              .svg-label { font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei UI", sans-serif; font-weight: bold; paint-order: stroke fill; stroke: #0a0e17; stroke-width: 5px; stroke-linejoin: round; }
-            </style>
-          </defs>
-          <!-- 垂直中軸基準虛線 -->
-          <line x1="210" y1="20" x2="210" y2="460" stroke="#475569" stroke-width="2.5" stroke-dasharray="6,6"/>
-          <text x="218" y="38" fill="#94a3b8" font-size="14" class="svg-label">床台垂直中軸線</text>
-
-          <!-- 歪斜中軸實線 -->
-          <path d="M 200 40 Q 225 160 195 260 T 225 440" fill="none" stroke="#ef4444" stroke-width="3"/>
-          <text x="232" y="160" fill="#ef4444" font-size="14" class="svg-label">傾斜代償中軸 ↗</text>
-
-          <!-- 枕骨 / 頭部 -->
-          <circle cx="200" cy="50" r="24" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="175" y1="46" x2="225" y2="54" stroke="#f59e0b" stroke-width="3"/>
-          <text x="232" y="55" fill="#f59e0b" font-size="14" class="svg-label">⑤ 枕骨/頸椎偏歪</text>
-
-          <!-- 雙肩 (高低肩) -->
-          <line x1="130" y1="120" x2="280" y2="145" stroke="#ef4444" stroke-width="4"/>
-          <circle cx="130" cy="120" r="6" fill="#ef4444"/>
-          <circle cx="280" cy="145" r="6" fill="#ef4444"/>
-          <text x="25" y="125" fill="#ef4444" font-size="15" class="svg-label">左肩偏高 ⬆</text>
-          <text x="290" y="152" fill="#94a3b8" font-size="14" class="svg-label">右肩偏低 ⬇</text>
-
-          <!-- 脊椎 (側彎代償) -->
-          <path d="M 200 74 C 230 130, 170 190, 205 240" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="4,2"/>
-
-          <!-- 骨盆 (左高右低，向左側傾) -->
-          <polygon points="130,240 270,265 250,310 150,295" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="3"/>
-          <circle cx="130" cy="240" r="7" fill="#f59e0b"/>
-          <circle cx="270" cy="265" r="7" fill="#f59e0b"/>
-          <text x="12" y="246" fill="#f59e0b" font-size="15" class="svg-label">左骨盆上提(月餅面)</text>
-          <text x="280" y="272" fill="#94a3b8" font-size="14" class="svg-label">右骨盆下沉</text>
-
-          <!-- 兩腿 (長短腳) -->
-          <!-- 左腿 (短腳) -->
-          <line x1="150" y1="295" x2="160" y2="420" stroke="#94a3b8" stroke-width="5"/>
-          <circle cx="160" cy="420" r="8" fill="#ef4444"/>
-          <text x="18" y="426" fill="#ef4444" font-size="15" class="svg-label">左腳功能性短腳</text>
-
-          <!-- 右腿 (長腳) -->
-          <line x1="250" y1="310" x2="245" y2="445" stroke="#94a3b8" stroke-width="5"/>
-          <circle cx="245" cy="445" r="8" fill="#10b981"/>
-          <text x="260" y="452" fill="#10b981" font-size="14" class="svg-label">長腳 (落差約2~3指)</text>
-        </svg>
-
-        <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); text-align: center; font-size: 16px;">
-          📌 <span class="highlight-text">現場判定準則</span>：先判定歪斜高點與受力板塊，決定第一施力點，切勿盲目兩邊硬推！
+        <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">⏱️ 影片精華實操節點回顧：</div>
+          <div style="font-size: 16px; color: var(--text-muted); line-height: 1.8;">
+            • <b>01:20</b> 俯臥五體投地觀察（中軸歪斜15度、小腿外翻、月餅面與小籠包）<br>
+            • <b>02:30</b> 摔撞板塊判定與推髖五點定位<br>
+            • <b>04:10</b> 施術者站姿與核心重心前送技巧（手肘打直）<br>
+            • <b>05:40</b> 尋找等腰三角基準點與 S3 / 骨縫懸崖邊筋結珠珠<br>
+            • <b>09:15</b> 現場推髖操作（掌骨推髂棘上端、鎖肩胛骨）<br>
+            • <b>10:30</b> 術後成果檢驗：臀形即刻對稱、長短腳落差由兩三指平正至平行！
+          </div>
         </div>
       </div>
     </div>
@@ -1376,6 +1266,68 @@ footer {
     </div>
   </section>
 
+  <!-- Slide 5: 推髖三要則與操作心法 -->
+  <section class="slide-section" id="slide-5">
+    <div class="content-grid-3">
+      <!-- 角度 -->
+      <div class="panel" style="border-top: 4px solid var(--accent-cyan);">
+        <div class="panel-header">
+          <div class="panel-title" style="color: var(--accent-cyan);">📐 1. 角度 (Angle)</div>
+        </div>
+        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
+          <p><b class="cyan-text">精準切入角度：</b></p>
+          <p>施術者的施力角度必須與關節面切線形成有效力矩。骨盆為三維空間曲面，不同點位各有角度：</p>
+          <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
+            <li><b>髂脊上端：</b>斜向前下方 45°</li>
+            <li><b>大轉子：</b>沿股骨頸軸線向內上方 30°</li>
+            <li><b>髂後上脊：</b>沿薦髂骨縫向外下方滑送</li>
+          </ul>
+          <div style="background: rgba(6,182,212,0.1); padding: 12px; border-radius: 8px; font-size: 16px; border-left: 3px solid var(--accent-cyan);">
+            嚴禁垂直90度死壓！角度偏差會造成患者骨膜劇痛並引發強烈肌肉抵抗。
+          </div>
+        </div>
+      </div>
+
+      <!-- 方向 -->
+      <div class="panel" style="border-top: 4px solid var(--accent-gold);">
+        <div class="panel-header">
+          <div class="panel-title" style="color: var(--accent-gold);">🧭 2. 方向 (Direction)</div>
+        </div>
+        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
+          <p><b class="highlight-text">反向作用力原則：</b></p>
+          <p>依據「牛頓第三運動定律」，受傷撞擊通常有明確方向（如滑倒跌坐使骨板前旋上移），推髖整復必須：</p>
+          <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
+            <li>高起凸出面（月餅面）先推，反方向推平</li>
+            <li>牽引帶動骨盆翼由後向前、由外向內合攏</li>
+            <li>一手鎖定對側肩胛骨作為阻抗支點，形成對角交叉引導</li>
+          </ul>
+          <div style="background: rgba(245,158,11,0.1); padding: 12px; border-radius: 8px; font-size: 16px; border-left: 3px solid var(--accent-gold);">
+            順勢而為，反向導引，讓錯位的板塊順著解剖滑軌滑回原槽。
+          </div>
+        </div>
+      </div>
+
+      <!-- 力道 -->
+      <div class="panel" style="border-top: 4px solid var(--accent-green);">
+        <div class="panel-header">
+          <div class="panel-title" style="color: var(--accent-green);">⚡ 3. 力道 (Force)</div>
+        </div>
+        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
+          <p><b style="color: var(--accent-green);">柔中帶勁・身隨意動：</b></p>
+          <p>影片中老師再三強調：「力道輕輕的就好，太大力患者會不舒服，而且你會找不到它的感覺！」：</p>
+          <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
+            <li>力量來自於<b>施術者全身重心的輕輕前送</b></li>
+            <li>手肘保持伸直，不做局部屈伸推撞</li>
+            <li>以深透綿密的「推、送、揉、撥」化開深層粘連</li>
+          </ul>
+          <div style="background: rgba(16,185,129,0.1); padding: 12px; border-radius: 8px; font-size: 16px; border-left: 3px solid var(--accent-green);">
+            輕柔是為了讓患者神經放鬆，關節間隙一旦鬆動開來，骨頭就自然聽話回正！
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Slide 4: 薦髂三角基準點與骨縫懸崖邊探查 -->
   <section class="slide-section" id="slide-4">
     <div class="content-grid-2">
@@ -1470,125 +1422,234 @@ footer {
     </div>
   </section>
 
-  <!-- Slide 5: 推髖三要則與操作心法 -->
-  <section class="slide-section" id="slide-5">
-    <div class="content-grid-3">
-      <!-- 角度 -->
-      <div class="panel" style="border-top: 4px solid var(--accent-cyan);">
+  <!-- Slide 0: 核心原理與力學 -->
+  <section class="slide-section" id="slide-0">
+    <div class="content-grid-2">
+      <div class="panel">
         <div class="panel-header">
-          <div class="panel-title" style="color: var(--accent-cyan);">📐 1. 角度 (Angle)</div>
+          <div class="panel-title">💡 何訓誠老師「推髖法」核心正骨理念</div>
+          <div class="panel-tag">歲末示範講解</div>
         </div>
-        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
-          <p><b class="cyan-text">精準切入角度：</b></p>
-          <p>施術者的施力角度必須與關節面切線形成有效力矩。骨盆為三維空間曲面，不同點位各有角度：</p>
-          <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
-            <li><b>髂脊上端：</b>斜向前下方 45°</li>
-            <li><b>大轉子：</b>沿股骨頸軸線向內上方 30°</li>
-            <li><b>髂後上脊：</b>沿薦髂骨縫向外下方滑送</li>
-          </ul>
-          <div style="background: rgba(6,182,212,0.1); padding: 12px; border-radius: 8px; font-size: 16px; border-left: 3px solid var(--accent-cyan);">
-            嚴禁垂直90度死壓！角度偏差會造成患者骨膜劇痛並引發強烈肌肉抵抗。
+        
+        <div class="concept-card active-point" onclick="callSpotlight('concept')">
+          <div class="card-number">01</div>
+          <div class="concept-title"><span class="tag-num">法</span> 推動鬆動・順勢正骨</div>
+          <div class="concept-desc">
+            推髖法並非以死力硬扳骨骼，而是透過於髖部幾個關鍵結構點（髂脊、大轉子、坐骨、髂後上/下脊）精確施力，<span class="highlight-text">推開關節間隙、鬆解緊張筋膜與深層筋結</span>，讓錯位骨盆順應人體力學自然歸位。
+          </div>
+        </div>
+
+        <div class="concept-card" onclick="callSpotlight('physics')">
+          <div class="card-number">02</div>
+          <div class="concept-title"><span class="tag-num">理</span> 牛頓第三運動定律（作用力與反作用力）</div>
+          <div class="concept-desc">
+            人體骨盆因跌撞摔擊（如影片中所述之舊傷、骨盆板塊擠壓）產生錯位，整復推髖時運用<span class="cyan-text">物理反方向推力順勢回推</span>，在骨骼承受力的反方向建立施力動能，以柔克剛化解卡鎖。
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="card-number">03</div>
+          <div class="concept-title"><span class="tag-num">技</span> 核心動能前送・手臂打直為槓桿</div>
+          <div class="concept-desc">
+            施術者站姿步伐必須扎穩，<span class="highlight-text">手肘務必打直</span>形成剛性槓桿，嚴禁單靠手臂肌肉或手腕死推。出力完全源自於施術者身體核心重心的輕柔前送（形成支點、施力點、受力點的完整動力鏈），保護施術者關節不勞損。
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="card-number">04</div>
+          <div class="concept-title"><span class="tag-num">心</span> 身體與骨骼對話・感受律動</div>
+          <div class="concept-desc">
+            推動時保持輕柔緩慢，用心感受患者關節共振與筋膜呼吸。當關節間隙被推開時，骨盆運動律動會由「緊繃卡住」轉為「滑順輕盈」，切忌過猛用力引起患者肌肉反射性防禦對抗。
           </div>
         </div>
       </div>
 
-      <!-- 方向 -->
-      <div class="panel" style="border-top: 4px solid var(--accent-gold);">
-        <div class="panel-header">
-          <div class="panel-title" style="color: var(--accent-gold);">🧭 2. 方向 (Direction)</div>
+      <div class="panel" style="background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); align-items: center; justify-content: center; text-align: center;">
+        <div style="font-size: 18px; color: var(--accent-cyan); font-weight: 700; margin-bottom: 12px; letter-spacing: 2px;">現場示範核心架構</div>
+        <div style="font-size: 38px; font-weight: 800; color: #fff; line-height: 1.4; margin-bottom: 24px;">
+          髖為底座・脊柱中樑<br>
+          <span style="color: var(--accent-gold);">一推鬆動・筋骨合槽</span>
         </div>
-        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
-          <p><b class="highlight-text">反向作用力原則：</b></p>
-          <p>依據「牛頓第三運動定律」，受傷撞擊通常有明確方向（如滑倒跌坐使骨板前旋上移），推髖整復必須：</p>
-          <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
-            <li>高起凸出面（月餅面）先推，反方向推平</li>
-            <li>牽引帶動骨盆翼由後向前、由外向內合攏</li>
-            <li>一手鎖定對側肩胛骨作為阻抗支點，形成對角交叉引導</li>
-          </ul>
-          <div style="background: rgba(245,158,11,0.1); padding: 12px; border-radius: 8px; font-size: 16px; border-left: 3px solid var(--accent-gold);">
-            順勢而為，反向導引，讓錯位的板塊順著解剖滑軌滑回原槽。
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 460px; text-align: left;">
+          <div style="background: rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--accent-gold);">
+            <div style="color: var(--accent-gold); font-weight: 700; font-size: 18px;">三點支撐架構</div>
+            <div style="color: var(--text-muted); font-size: 16px; margin-top: 4px;">支點、施力點、受力點形成穩固力矩</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--accent-cyan);">
+            <div style="color: var(--accent-cyan); font-weight: 700; font-size: 18px;">動態回饋監測</div>
+            <div style="color: var(--text-muted); font-size: 16px; margin-top: 4px;">隨時觀察腳跟對稱、臀型與呼吸</div>
           </div>
         </div>
-      </div>
 
-      <!-- 力道 -->
-      <div class="panel" style="border-top: 4px solid var(--accent-green);">
-        <div class="panel-header">
-          <div class="panel-title" style="color: var(--accent-green);">⚡ 3. 力道 (Force)</div>
-        </div>
-        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
-          <p><b style="color: var(--accent-green);">柔中帶勁・身隨意動：</b></p>
-          <p>影片中老師再三強調：「力道輕輕的就好，太大力患者會不舒服，而且你會找不到它的感覺！」：</p>
-          <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
-            <li>力量來自於<b>施術者全身重心的輕輕前送</b></li>
-            <li>手肘保持伸直，不做局部屈伸推撞</li>
-            <li>以深透綿密的「推、送、揉、撥」化開深層粘連</li>
-          </ul>
-          <div style="background: rgba(16,185,129,0.1); padding: 12px; border-radius: 8px; font-size: 16px; border-left: 3px solid var(--accent-green);">
-            輕柔是為了讓患者神經放鬆，關節間隙一旦鬆動開來，骨頭就自然聽話回正！
-          </div>
+        <div style="margin-top: 30px; display: flex; gap: 14px;">
+          <button class="action-btn hotkey-prompt" style="padding: 12px 24px; font-size: 18px;" onclick="switchSlideById('slide-2')">👉 進入 3D 骨盆力學模擬</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Slide 6: 課堂原始圖庫與參考影片 -->
-  <section class="slide-section" id="slide-6">
+  <section class="slide-section" id="slide-stance" aria-label="施作者站姿對比">
+    <div class="stance-layout">
+      <div class="stance-stage" id="stance-stage">
+        <canvas id="stance-canvas" aria-label="可旋轉的施作者、俯臥患者與治療床立體站姿示意"></canvas>
+        <div class="stance-stage-heading">
+          <span class="stance-eyebrow">施作者站姿 · 3D 對照</span>
+          <h2 id="stance-view-title">右腳在前，重心朝患者側</h2>
+          <p>患者頭朝左俯臥 · 施作者站在患者左側</p>
+        </div>
+        <div class="stance-view-controls" role="group" aria-label="選擇觀察角度">
+          <button class="sim-btn" onclick="StanceDemo.view('default')">↺ 預設視角</button>
+          <button class="sim-btn" onclick="StanceDemo.view('top')">俯視腳位</button>
+          <button class="sim-btn" onclick="StanceDemo.view('side')">側看重心</button>
+        </div>
+        <div id="stance-error" role="alert" hidden>無法載入立體示意，請確認瀏覽器支援 WebGL，並重新整理頁面。</div>
+        <div class="stance-canvas-tip">拖曳旋轉 · 滾輪縮放 · 切換站姿保留視角</div>
+      </div>
+      <aside class="panel stance-panel">
+        <div class="stance-eyebrow" id="stance-observation">觀察重點 / 前腳與重心</div>
+        <h2>站穩，再向前推進</h2>
+        <div class="stance-cases" role="group" aria-label="推進案例">
+          <button id="stance-case-diagonal" aria-pressed="true" onclick="StanceDemo.setCase('diagonal')"><strong>案例一 · 三七步</strong><small>斜向推進 ↗</small></button>
+          <button id="stance-case-horse" aria-pressed="false" onclick="StanceDemo.setCase('horse')"><strong>案例二 · 馬步</strong><small>垂直推向對側 ↑</small></button>
+        </div>
+        <div class="stance-toggle" id="stance-modes" role="group" aria-label="站姿版本">
+          <button id="stance-correct" aria-pressed="true" onclick="StanceDemo.setMode('correct')"><span>✓ 正確示範</span><small>右腳在前</small></button>
+          <button id="stance-incorrect" aria-pressed="false" onclick="StanceDemo.setMode('incorrect')"><span>✕ 錯誤示範</span><small>左腳在前</small></button>
+        </div>
+        <div class="stance-explanation" id="stance-explanation" aria-live="polite">
+          <span class="stance-mode-label" id="stance-mode-label">正確 · 右前弓步</span>
+          <h3 id="stance-summary">三七步，右腳在前</h3>
+          <p id="stance-description">後腳伸直、前腳加深屈膝，身體重心朝患者側前移，與斜向推進方向一致。</p>
+        </div>
+        <div class="stance-facts">
+          <div><span>站位</span><strong>患者左側、骨盆旁</strong></div>
+          <div><span>接觸</span><strong>雙手放在左側骨盆</strong></div>
+          <div><span>推進</span><strong id="stance-direction">斜向往床的對側 ↗</strong></div>
+        </div>
+        <div class="stance-playback">
+          <div class="stance-play-row">
+            <button class="action-btn" id="stance-play" onclick="StanceDemo.play()">▶ 播放推進 <kbd>P</kbd></button>
+            <button class="action-btn" onclick="StanceDemo.reset()">重設</button>
+          </div>
+          <label for="stance-progress">動作進度 <span id="stance-phase">站定</span></label>
+          <input id="stance-progress" aria-label="推進動作進度" type="range" min="0" max="100" value="0" oninput="StanceDemo.seek(Number(this.value) / 100)">
+          <div class="stance-timeline"><span>站定</span><span>重心移動</span><span>推出</span></div>
+        </div>
+        <div class="stance-legend">
+          <span><i style="--swatch:#ed635c"></i>施作者</span><span><i style="--swatch:#e9dcc3"></i>患者</span>
+          <span><i style="--swatch:#fbbf24"></i>推進方向</span><span><i id="stance-weight-swatch" style="--swatch:#34d399"></i>重心方向</span>
+        </div>
+        <p class="stance-note">依老師指定情境製作的姿勢示意；箭頭與垂線用於比較重心方向，非實測位置或受力比例。</p>
+        <div class="stance-keys" id="stance-keys"><kbd>N</kbd> 正確 <kbd>M</kbd> 錯誤 <kbd>P</kbd> 播放／暫停</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Slide 1: 五體投地俯臥評估法 -->
+  <section class="slide-section" id="slide-1">
     <div class="content-grid-2">
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">📚 整復課堂原始講義與照片素材 (點擊看大圖)</div>
-          <div class="panel-tag">素材庫共 12 張</div>
+          <div class="panel-title">👁️ 俯臥望診——「五體投地」評估法</div>
+          <div class="panel-tag">精準觸診前必備</div>
         </div>
 
-        <div class="media-gallery" id="gallery-container">
-          <!-- 動態載入圖片 -->
+        <p style="color: var(--text-muted); font-size: 17px; margin-bottom: 16px; line-height: 1.6;">
+          患者自然放鬆趴在整復床上，不刻意擺正。此時身體呈現最真實的失衡歪斜狀態，從頭到腳觀察五大連鎖指標：
+        </p>
+
+        <div class="concept-card">
+          <div class="card-number">1</div>
+          <div class="concept-title"><span class="tag-num">1</span> 身體中軸線偏斜</div>
+          <div class="concept-desc">整復床為固定基準，觀察脊柱與軀幹是否偏離床台中軸線（影片示範個案向左傾斜達 15 度）。</div>
+        </div>
+
+        <div class="concept-card">
+          <div class="card-number">2</div>
+          <div class="concept-title"><span class="tag-num">2</span> 腳跟與小腿側傾外翻</div>
+          <div class="concept-desc">雙腳腳跟未平行，單側腳跟向外側傾斜，帶動整隻小腿與足踝旋轉，反映髖關節深層卡住。</div>
+        </div>
+
+        <div class="concept-card">
+          <div class="card-number">3</div>
+          <div class="concept-title"><span class="tag-num">3</span> 臀部兩側外形對比：月餅 vs 小籠包</div>
+          <div class="concept-desc">
+            <span class="highlight-text">「月餅面」</span>：受擠壓頂高、大面積平坦隆起（受撞擊板塊上移）；<br>
+            <span class="cyan-text">「小籠包面」</span>：圓潤凸起飽滿。此形狀能判定受傷摔撞機制與施力先後順序。
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="card-number">4</div>
+          <div class="concept-title"><span class="tag-num">4</span> 骨盆大轉子跑位與連鎖長短腳</div>
+          <div class="concept-desc">大轉子外突或上提，導致下肢骨架被動牽拉，俯臥時兩腳腳後跟高低落差（相差二至三指）。</div>
+        </div>
+
+        <div class="concept-card">
+          <div class="card-number">5</div>
+          <div class="concept-title"><span class="tag-num">5</span> 肩胛骨高低差與頸椎代償線</div>
+          <div class="concept-desc">骨盆側傾必引發上身代償，左骨盆上提常伴隨左肩胛骨頂起、高低肩，甚至後頸髮際連線傾斜。</div>
         </div>
       </div>
 
-      <div class="panel" style="background: rgba(15, 23, 42, 0.95);">
-        <div class="panel-header">
-          <div class="panel-title">🎬 參考課程教學影片（薦髂關節調理復位）</div>
-          <div class="panel-tag">YouTube 影片</div>
+      <div class="panel" style="background: rgba(15, 23, 42, 0.95); justify-content: space-around;">
+        <div style="text-align: center;">
+          <div style="font-size: 22px; font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">全身骨架骨盆連鎖代償示意圖</div>
+          <div style="font-size: 16px; color: var(--text-muted);">骨盆歪斜不是局部問題，而是牽一髮動全身的整體力學失衡</div>
         </div>
 
-        <div style="position: relative; border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-bottom: 16px; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
-          <!-- 離線高解析度縮圖與播放按鈕卡片 -->
-          <div style="position: relative; width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-            <img src="整復/youtube_thumb.jpg" onerror="this.onerror=null; this.src='youtube_thumb.jpg';" 
-                 alt="何訓誠老師教學影片縮圖" 
-                 style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.78);">
-            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(10,14,23,0.85) 100%);"></div>
-            
-            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
-               style="position: absolute; display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.25s;">
-              <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #b91c1c); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(239,68,68,0.7); margin-bottom: 10px;">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-              <div style="background: rgba(15,23,42,0.88); border: 1px solid var(--accent-gold); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
-                ▶️ 前往 YouTube 觀看高清完整課程
-              </div>
-            </a>
-          </div>
-          <div style="padding: 10px 14px; background: rgba(15, 23, 42, 0.95); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-color);">
-            <span style="font-size: 15px; color: var(--text-muted);">💡 雙擊 HTML 離線環境專用外鏈播放（避免瀏覽器沙盒限制）</span>
-            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
-               style="color: var(--accent-cyan); font-size: 15px; text-decoration: underline; font-weight: 600;">
-              在新視窗開啟 ↗
-            </a>
-          </div>
-        </div>
+        <!-- SVG 示意全身連鎖代償 -->
+        <svg viewBox="0 0 420 480" style="max-height: 380px; width: 100%; margin: 10px auto;">
+          <defs>
+            <style>
+              .svg-label { font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei UI", sans-serif; font-weight: bold; paint-order: stroke fill; stroke: #0a0e17; stroke-width: 5px; stroke-linejoin: round; }
+            </style>
+          </defs>
+          <!-- 垂直中軸基準虛線 -->
+          <line x1="210" y1="20" x2="210" y2="460" stroke="#475569" stroke-width="2.5" stroke-dasharray="6,6"/>
+          <text x="218" y="38" fill="#94a3b8" font-size="14" class="svg-label">床台垂直中軸線</text>
 
-        <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; border: 1px solid var(--border-color);">
-          <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">⏱️ 影片精華實操節點回顧：</div>
-          <div style="font-size: 16px; color: var(--text-muted); line-height: 1.8;">
-            • <b>01:20</b> 俯臥五體投地觀察（中軸歪斜15度、小腿外翻、月餅面與小籠包）<br>
-            • <b>02:30</b> 摔撞板塊判定與推髖五點定位<br>
-            • <b>04:10</b> 施術者站姿與核心重心前送技巧（手肘打直）<br>
-            • <b>05:40</b> 尋找等腰三角基準點與 S3 / 骨縫懸崖邊筋結珠珠<br>
-            • <b>09:15</b> 現場推髖操作（掌骨推髂棘上端、鎖肩胛骨）<br>
-            • <b>10:30</b> 術後成果檢驗：臀形即刻對稱、長短腳落差由兩三指平正至平行！
-          </div>
+          <!-- 歪斜中軸實線 -->
+          <path d="M 200 40 Q 225 160 195 260 T 225 440" fill="none" stroke="#ef4444" stroke-width="3"/>
+          <text x="232" y="160" fill="#ef4444" font-size="14" class="svg-label">傾斜代償中軸 ↗</text>
+
+          <!-- 枕骨 / 頭部 -->
+          <circle cx="200" cy="50" r="24" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="175" y1="46" x2="225" y2="54" stroke="#f59e0b" stroke-width="3"/>
+          <text x="232" y="55" fill="#f59e0b" font-size="14" class="svg-label">⑤ 枕骨/頸椎偏歪</text>
+
+          <!-- 雙肩 (高低肩) -->
+          <line x1="130" y1="120" x2="280" y2="145" stroke="#ef4444" stroke-width="4"/>
+          <circle cx="130" cy="120" r="6" fill="#ef4444"/>
+          <circle cx="280" cy="145" r="6" fill="#ef4444"/>
+          <text x="25" y="125" fill="#ef4444" font-size="15" class="svg-label">左肩偏高 ⬆</text>
+          <text x="290" y="152" fill="#94a3b8" font-size="14" class="svg-label">右肩偏低 ⬇</text>
+
+          <!-- 脊椎 (側彎代償) -->
+          <path d="M 200 74 C 230 130, 170 190, 205 240" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="4,2"/>
+
+          <!-- 骨盆 (左高右低，向左側傾) -->
+          <polygon points="130,240 270,265 250,310 150,295" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="130" cy="240" r="7" fill="#f59e0b"/>
+          <circle cx="270" cy="265" r="7" fill="#f59e0b"/>
+          <text x="12" y="246" fill="#f59e0b" font-size="15" class="svg-label">左骨盆上提(月餅面)</text>
+          <text x="280" y="272" fill="#94a3b8" font-size="14" class="svg-label">右骨盆下沉</text>
+
+          <!-- 兩腿 (長短腳) -->
+          <!-- 左腿 (短腳) -->
+          <line x1="150" y1="295" x2="160" y2="420" stroke="#94a3b8" stroke-width="5"/>
+          <circle cx="160" cy="420" r="8" fill="#ef4444"/>
+          <text x="18" y="426" fill="#ef4444" font-size="15" class="svg-label">左腳功能性短腳</text>
+
+          <!-- 右腿 (長腳) -->
+          <line x1="250" y1="310" x2="245" y2="445" stroke="#94a3b8" stroke-width="5"/>
+          <circle cx="245" cy="445" r="8" fill="#10b981"/>
+          <text x="260" y="452" fill="#10b981" font-size="14" class="svg-label">長腳 (落差約2~3指)</text>
+        </svg>
+
+        <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); text-align: center; font-size: 16px;">
+          📌 <span class="highlight-text">現場判定準則</span>：先判定歪斜高點與受力板塊，決定第一施力點，切勿盲目兩邊硬推！
         </div>
       </div>
     </div>
@@ -1618,7 +1679,7 @@ footer {
 <!-- 底部狀態列與按鍵指引 -->
 <footer>
   <div class="footer-left">
-    <span id="slide-indicator" style="color: var(--accent-gold); font-weight: bold;">[1/7] 核心原理</span> |
+    <span id="slide-indicator" style="color: var(--accent-gold); font-weight: bold;">[1/8] 課堂圖庫與影片</span> |
     <span style="font-size: 13px; opacity: 0.85; color: #cbd5e1;">3D 骨骼模型出處：BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</span>
   </div>
 
@@ -1640,17 +1701,40 @@ const navBtns = document.querySelectorAll('.nav-btn');
 const slideIndicator = document.getElementById('slide-indicator');
 
 const slideNames = [
-  "核心原理與力學",
-  "五體投地俯臥評估",
+  "課堂圖庫與影片",
   "3D骨盆結構與歪斜",
   "推髖關節五大重點",
-  "薦髂三角與骨縫探查",
   "推髖三要則與心法",
-  "課堂圖庫與影片"
+  "薦髂三角與骨縫探查",
+  "核心原理與力學",
+  "施作者站姿對比",
+  "五體投地俯臥評估"
 ];
+
+// NOTE: 頁面順序可能調整，凡需指定特定內容頁時一律以 section id 反查索引，避免寫死數字索引
+const SLIDE_ID_3D = 'slide-2';
+const SLIDE_ID_FIVE_POINTS = 'slide-3';
+
+/**
+ * 依 section id 取得投影片在目前 DOM 順序中的索引
+ * @param slideId 投影片 section 的 id
+ * @returns 索引，找不到時回傳 -1
+ */
+function getSlideIndexById(slideId) {
+  return Array.from(slides).findIndex(slide => slide.id === slideId);
+}
+
+/**
+ * 依 section id 切換投影片
+ * @param slideId 投影片 section 的 id
+ */
+function switchSlideById(slideId) {
+  switchSlide(getSlideIndexById(slideId));
+}
 
 function switchSlide(index) {
   if (index < 0 || index >= slides.length) return;
+  if (window.StanceDemo) window.StanceDemo.deactivate();
   slides[currentSlide].classList.remove('active');
   navBtns[currentSlide].classList.remove('active');
   
@@ -1661,8 +1745,11 @@ function switchSlide(index) {
   slideIndicator.textContent = `[${currentSlide + 1}/${slides.length}] ${slideNames[currentSlide]}`;
   
   // 如果切換到 3D 頁面，觸發 resize
-  if (currentSlide === 2) {
+  if (slides[currentSlide].id === SLIDE_ID_3D) {
     setTimeout(onWindowResize, 50);
+  }
+  if (slides[currentSlide].id === 'slide-stance' && window.StanceDemo) {
+    window.StanceDemo.activate();
   }
 }
 
@@ -2154,7 +2241,9 @@ function buildRealAnatomyScene(modelScene) {
   // 1. PSIS (髂後上脊) - 琥珀金
   addPinMarkerWithLabel(leftPelvis, -0.006, 0.100, -0.132, "1. 髂後上脊 (PSIS)", 0xf59e0b, { x: -0.30, y: 0.16, z: -0.06 });
   // 2. PIIS (髂後下脊) - 青綠色
-  addPinMarkerWithLabel(leftPelvis, -0.011, -0.124, -0.049, "2. 髂後下脊 (PIIS)", 0x06b6d4, { x: -0.32, y: -0.03, z: -0.04 });
+  // NOTE: 取 hip_L 網格後緣、緊接坐骨大切跡上方的最後一個後突點（模型座標約 0.125, 0.145, -0.175），
+  //       再扣除 leftPelvis 樞紐偏移；舊座標 z 為正值落在骨盆前側恥骨端，屬誤標
+  addPinMarkerWithLabel(leftPelvis, 0.002, -0.004, -0.070, "2. 髂後下脊 (PIIS)", 0x06b6d4, { x: -0.32, y: -0.03, z: -0.04 });
   // 3. 大轉子 (Trochanter) - 暖橙色 (不違反「紅色只用於歪斜」原則，外展浮出)
   addPinMarkerWithLabel(leftPelvis, 0.252, -0.210, 0.050, "3. 大轉子 (Trochanter)", 0xf97316, { x: 0.30, y: 0.08, z: 0.10 });
   // 4. 坐骨結節 (Ischium) - 翡翠綠
@@ -2545,6 +2634,8 @@ function tweenCamera(tx, ty, tz, cx, cy, cz) {
 }
 // ==================== 6. 鍵盤快速鍵全域監聽 ====================
 window.addEventListener('keydown', (e) => {
+  // Let sliders and editable fields retain their native keyboard interaction.
+  if (e.target.matches('input, textarea, select, [contenteditable="true"]') && !/^F[1-8]$/.test(e.key)) return;
   // 如果按下 ESC 或 Space，關閉所有 Overlay
   if (e.key === 'Escape' || e.code === 'Space') {
     closeSpotlight();
@@ -2568,10 +2659,10 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // F1 ~ F7 切換投影片
+  // F1 ~ F8 切換投影片
   if (e.key.startsWith('F') && e.key.length === 2) {
     const fNum = parseInt(e.key[1]);
-    if (fNum >= 1 && fNum <= 7) {
+    if (fNum >= 1 && fNum <= slides.length) {
       e.preventDefault();
       switchSlide(fNum - 1);
       return;
@@ -2580,8 +2671,8 @@ window.addEventListener('keydown', (e) => {
 
   // 數字鍵 1 ~ 5：切換推髖五重點
   if (['1', '2', '3', '4', '5'].includes(e.key) && !spotlightOverlay.classList.contains('show')) {
-    if (currentSlide !== 3) {
-      switchSlide(3); // 自動跳至五重點 Slide
+    if (slides[currentSlide].id !== SLIDE_ID_FIVE_POINTS) {
+      switchSlideById(SLIDE_ID_FIVE_POINTS); // 自動跳至五重點 Slide
     }
     selectPoint(parseInt(e.key));
     return;
@@ -2589,6 +2680,13 @@ window.addEventListener('keydown', (e) => {
 
   // 老師重點快速呼叫快捷鍵 (Q, W, E, R, T)
   const key = e.key.toLowerCase();
+  if (slides[currentSlide].id === 'slide-stance' && window.StanceDemo && ['n', 'm', 'p'].includes(key)) {
+    e.preventDefault();
+    if (key === 'n') StanceDemo.setMode('correct');
+    if (key === 'm') StanceDemo.setMode('incorrect');
+    if (key === 'p') StanceDemo.play();
+    return;
+  }
   if (key === 'q') {
     callSpotlight('fivePoints');
   } else if (key === 'w') {

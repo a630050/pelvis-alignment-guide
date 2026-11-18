@@ -1,0 +1,50 @@
+.stance-layout { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:18px; height:100%; min-height:0; }
+.stance-stage { position:relative; min-width:0; min-height:0; overflow:hidden; border:1px solid #294050; border-radius:14px; background:#0c1420; }
+#stance-canvas { display:block; width:100%; height:100%; touch-action:none; }
+.stance-stage-heading { position:absolute; top:22px; left:24px; pointer-events:none; }
+.stance-eyebrow { font-size:13px; color:#8ca6ba; letter-spacing:2px; font-weight:700; }
+.stance-stage-heading h2 { font-size:clamp(19px,1.7vw,27px); margin:9px 0 7px; color:#f1f5f9; }
+.stance-stage-heading p { font-size:14px; color:#94a3b8; }
+.stance-view-controls { position:absolute; bottom:43px; left:0; right:0; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+.stance-view-controls .sim-btn { background:#131e2eed; font-size:14px; }
+.stance-canvas-tip { position:absolute; bottom:16px; width:100%; text-align:center; font-size:12px; color:#93a7b8; pointer-events:none; }
+.stance-panel { padding:22px !important; gap:18px; }
+.stance-panel h2 { font-size:24px; line-height:1.25; margin-top:-9px; }
+.stance-cases { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.stance-cases button { font:inherit; text-align:left; background:#0c1420; color:#95a9bd; border:1px solid #334155; border-radius:9px; padding:10px 8px; cursor:pointer; }
+.stance-cases strong { display:block; font-size:14px; }
+.stance-cases small { display:block; font-size:12px; margin-top:5px; }
+.stance-cases button[aria-pressed="true"] { color:#a5f3fc; background:#12343f; border-color:#22b8c9; }
+.stance-toggle[hidden] { display:none; }
+.stance-toggle { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.stance-toggle button { border:1px solid #334155; background:#0c1420; color:#9caec0; border-radius:10px; padding:12px 6px; cursor:pointer; font:inherit; }
+.stance-toggle span { display:block; font-size:15px; font-weight:700; }
+.stance-toggle small { display:block; margin-top:5px; font-size:13px; }
+#stance-correct[aria-pressed="true"] { background:#10372f; color:#86efcf; border-color:#34d399; }
+#stance-incorrect[aria-pressed="true"] { background:#402427; color:#fda4a4; border-color:#fb7185; }
+.stance-explanation { border-left:3px solid #34d399; padding:0 0 0 14px; }
+.stance-explanation[data-mode="incorrect"] { border-color:#fb7185; }
+.stance-mode-label { color:#6ee7b7; font-size:12px; font-weight:700; }
+.stance-explanation[data-mode="incorrect"] .stance-mode-label { color:#fda4a4; }
+.stance-explanation h3 { font-size:20px; margin:7px 0; }
+.stance-explanation p { font-size:15px; color:#aebccd; line-height:1.7; }
+.stance-facts { display:grid; gap:10px; font-size:14px; padding:14px 0; border-top:1px solid #ffffff12; border-bottom:1px solid #ffffff12; }
+.stance-facts div { display:flex; justify-content:space-between; gap:8px; }
+.stance-facts span { color:#8295aa; }
+.stance-facts strong { font-weight:500; color:#d4deea; }
+.stance-play-row { display:flex; gap:8px; margin-bottom:14px; }
+#stance-play { flex:1; justify-content:center; background:#194950; border-color:#327079; }
+.stance-playback label { display:flex; justify-content:space-between; font-size:13px; color:#8da5b8; margin-bottom:8px; }
+#stance-phase { color:#e2e8f0; }
+#stance-progress { width:100%; accent-color:#34d399; cursor:pointer; }
+.stance-timeline { display:flex; justify-content:space-between; font-size:11px; color:#8394a9; margin-top:5px; }
+.stance-legend { display:grid; grid-template-columns:1fr 1fr; gap:9px; font-size:13px; color:#acbbcc; }
+.stance-legend i { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--swatch); margin-right:7px; }
+.stance-note { font-size:12px; color:#7f94a8; line-height:1.65; }
+.stance-keys { color:#879db2; font-size:12px; margin-top:auto; }
+.stance-keys kbd { color:#c6d4e3; padding:2px 5px; background:#ffffff0b; border-radius:3px; margin-right:3px; }
+#stance-error { position:absolute; top:45%; padding:24px; background:#231a24; color:#fda4af; }
+.stance-toggle button:focus-visible, .stance-layout button:focus-visible, #stance-progress:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media(max-width:1150px) { .stance-layout { grid-template-columns:minmax(0,1fr) 285px; gap:12px; } .stance-panel { padding:16px !important; gap:13px; } .nav-tabs { max-width:100%; overflow-x:auto; } .header-nav-row { min-width:0; } .nav-btn { padding:5px 9px; } }
+@media(max-height:800px) { .stance-panel { padding:16px !important; gap:12px; } .stance-panel h2 { font-size:21px; } .stance-facts { padding:10px 0; gap:8px; } .stance-toggle button { padding:9px 4px; } .stance-stage-heading { top:16px; left:18px; } }
+@media(max-width:760px) { .stance-layout { display:flex; flex-direction:column; overflow:auto; } .stance-stage { min-height:430px; flex-shrink:0; } .stance-panel { overflow:visible !important; flex-shrink:0; } .stance-stage-heading h2 { font-size:19px; } }
