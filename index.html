@@ -2505,8 +2505,8 @@ function setPelvisMode(mode) {
 
     if (isRealAnatomyLoaded) {
       // 真實解剖骨盆：左骨盆繞薦髂關節上提前旋、應力發紅
-      leftPelvis.position.set(0.123 - 0.04, 0.149 + 0.08, -0.108 + 0.04);
-      leftPelvis.rotation.set(0.12, 0.08, 0.14);
+      leftPelvis.position.set(0.103, 0.189, -0.088);
+      leftPelvis.rotation.set(0.06, 0.04, 0.07);
 
       if (realMeshHipL && realMeshHipL.material) {
         realMeshHipL.material.emissive = new THREE.Color(0x7f1d1d);
@@ -2514,35 +2514,35 @@ function setPelvisMode(mode) {
       }
 
       // 右骨盆相對下沉代償
-      rightPelvis.position.set(-0.110 + 0.02, 0.183 - 0.04, -0.132 - 0.02);
-      rightPelvis.rotation.set(-0.04, -0.03, -0.06);
+      rightPelvis.position.set(-0.100, 0.163, -0.142);
+      rightPelvis.rotation.set(-0.02, -0.015, -0.03);
 
       // 薦骨扭轉偏歪
-      sacrumMesh.rotation.set(0.04, 0.06, 0.07);
+      sacrumMesh.rotation.set(0.02, 0.03, 0.035);
 
       // 腰椎代償性側彎
       lumbarSpine.forEach((v, idx) => {
         if (v) {
-          v.position.x = Math.sin(idx * 0.6) * 0.035;
-          v.rotation.z = -idx * 0.025;
+          v.position.x = Math.sin(idx * 0.6) * 0.0175;
+          v.rotation.z = -idx * 0.0125;
         }
       });
     } else {
       // 幾何體版本
-      leftPelvis.position.set(-1.1, 0.28, 0.15);
-      leftPelvis.rotation.set(0.15, 0.1, 0.18);
+      leftPelvis.position.set(-0.55, 0.14, 0.075);
+      leftPelvis.rotation.set(0.075, 0.05, 0.09);
       leftPelvis.traverse(child => {
         if (child.isMesh && child.material) {
           child.material.emissive = new THREE.Color(0x7f1d1d);
           child.material.emissiveIntensity = 0.35;
         }
       });
-      rightPelvis.position.set(1.1, -0.15, -0.1);
-      rightPelvis.rotation.set(-0.05, -0.05, -0.1);
-      sacrumMesh.rotation.set(Math.PI, 0.15, 0.12);
+      rightPelvis.position.set(0.55, -0.075, -0.05);
+      rightPelvis.rotation.set(-0.025, -0.025, -0.05);
+      sacrumMesh.rotation.set(Math.PI, 0.075, 0.06);
       lumbarSpine.forEach((v, idx) => {
-        v.position.x = Math.sin(idx * 0.5) * 0.18;
-        v.rotation.z = -idx * 0.05;
+        v.position.x = Math.sin(idx * 0.5) * 0.09;
+        v.rotation.z = -idx * 0.025;
       });
     }
   } else {
@@ -2630,25 +2630,25 @@ function triggerReductionAnimation() {
     // 線性插值回正
     const t = 1 - progress;
     if (isRealAnatomyLoaded) {
-      leftPelvis.position.set(0.123 - 0.04 * t, 0.149 + 0.08 * t, -0.108 + 0.04 * t);
-      leftPelvis.rotation.set(0.12 * t, 0.08 * t, 0.14 * t);
-      rightPelvis.position.set(-0.110 + 0.02 * t, 0.183 - 0.04 * t, -0.132 - 0.02 * t);
-      rightPelvis.rotation.set(-0.04 * t, -0.03 * t, -0.06 * t);
-      sacrumMesh.rotation.set(0.04 * t, 0.06 * t, 0.07 * t);
+      leftPelvis.position.set(0.123 - 0.02 * t, 0.149 + 0.04 * t, -0.108 + 0.02 * t);
+      leftPelvis.rotation.set(0.06 * t, 0.04 * t, 0.07 * t);
+      rightPelvis.position.set(-0.110 + 0.01 * t, 0.183 - 0.02 * t, -0.132 - 0.01 * t);
+      rightPelvis.rotation.set(-0.02 * t, -0.015 * t, -0.03 * t);
+      sacrumMesh.rotation.set(0.02 * t, 0.03 * t, 0.035 * t);
       lumbarSpine.forEach((v, idx) => {
         if (v) {
-          v.position.x = Math.sin(idx * 0.6) * 0.035 * t;
-          v.rotation.z = -idx * 0.025 * t;
+          v.position.x = Math.sin(idx * 0.6) * 0.0175 * t;
+          v.rotation.z = -idx * 0.0125 * t;
         }
       });
     } else {
-      leftPelvis.position.y = 0.28 * t;
-      leftPelvis.rotation.z = 0.18 * t;
-      rightPelvis.position.y = -0.15 * t;
-      sacrumMesh.rotation.z = 0.12 * t;
+      leftPelvis.position.y = 0.14 * t;
+      leftPelvis.rotation.z = 0.09 * t;
+      rightPelvis.position.y = -0.075 * t;
+      sacrumMesh.rotation.z = 0.06 * t;
       lumbarSpine.forEach((v, idx) => {
-        v.position.x = Math.sin(idx * 0.5) * 0.18 * t;
-        v.rotation.z = -idx * 0.05 * t;
+        v.position.x = Math.sin(idx * 0.5) * 0.09 * t;
+        v.rotation.z = -idx * 0.025 * t;
       });
     }
   }, 25);
