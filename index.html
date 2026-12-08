@@ -341,12 +341,12 @@ main {
   left: 12px;
   background: rgba(10, 14, 23, 0.82);
   backdrop-filter: blur(8px);
-  padding: 7px 12px;
-  border-radius: 8px;
+  padding: 5px 9px;
+  border-radius: 6px;
   border: 1px solid var(--border-color);
-  font-size: 14px;
+  font-size: 12px;
   color: var(--text-muted);
-  max-width: 290px;
+  max-width: 230px;
   pointer-events: none;
   z-index: 15;
 }
@@ -354,21 +354,21 @@ main {
 .canvas-hud-title {
   font-weight: 700;
   color: #fff;
-  font-size: 16px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .canvas-hud-sub {
-  font-size: 13px;
+  font-size: 11px;
   color: var(--text-muted);
   margin-top: 2px;
 }
 
 #model-status-tag {
-  margin-top: 4px;
-  font-size: 14px;
+  margin-top: 2px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent-cyan);
 }
@@ -775,6 +775,181 @@ footer {
   text-overflow: ellipsis;
 }
 
+/* ===== F1 / F2 影片板塊與圖庫排版 ===== */
+.f1-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+.f1-gallery {
+  flex: 0 0 auto;
+}
+.f1-gallery .media-gallery {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.f1-gallery .gallery-thumb img {
+  height: clamp(120px, 22vh, 260px);
+}
+#slide-video .video-slot {
+  height: 100%;
+}
+#slide-video .video-block {
+  flex: 0 0 auto;
+  align-self: center;
+  align-items: center;
+  height: auto;
+  padding: 26px 30px;
+  gap: 32px;
+}
+#slide-video .vb-player {
+  height: auto;
+  width: 58%;
+  max-width: none;
+}
+#slide-video .vb-title {
+  font-size: 20px;
+}
+#slide-video .vb-tag {
+  font-size: 14px;
+}
+#slide-video .vb-list {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.video-slot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.video-block {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+.vb-player {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 60%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.vb-player img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.78);
+}
+.vb-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(10,14,23,0.85) 100%);
+}
+.vb-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #fff;
+}
+.vb-play:hover .vb-btn {
+  transform: scale(1.08);
+}
+.vb-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(239,68,68,0.7);
+  margin-bottom: 10px;
+  transition: transform 0.25s;
+}
+.vb-cta {
+  background: rgba(15,23,42,0.88);
+  border: 1px solid var(--accent-gold);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.vb-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.92);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.vb-bar a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.vb-notes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.vb-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+.vb-tag {
+  font-size: 14px;
+  color: var(--accent-cyan);
+  margin-top: -6px;
+}
+.vb-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.vb-list li b {
+  color: #e2e8f0;
+  margin-right: 6px;
+}
+
 #lightbox {
   position: fixed;
   inset: 0;
@@ -798,6 +973,22 @@ footer {
   max-height: 85vh;
   border-radius: 8px;
   box-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+
+#lightbox-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-color);
+  color: #e2e8f0;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* 響應與投影機常見解析度調適 (1280x720, 1024x768) */
@@ -930,14 +1121,15 @@ footer {
   <div class="header-nav-row">
     <nav class="nav-tabs">
       <!-- NOTE: 按鈕順序須與下方 slide-section 的 DOM 順序一致；section id 保留原編號以沿用既有 CSS -->
-      <button class="nav-btn active" onclick="switchSlide(0)" title="課堂圖庫與影片"><span class="kbd">F1</span> 圖庫影片</button>
-      <button class="nav-btn" onclick="switchSlide(1)" title="3D骨盆結構與歪斜"><span class="kbd">F2</span> 3D骨盆</button>
-      <button class="nav-btn" onclick="switchSlide(2)" title="推髖關節五大重點"><span class="kbd">F3</span> 五大重點</button>
-      <button class="nav-btn" onclick="switchSlide(3)" title="推髖三要則與心法"><span class="kbd">F4</span> 三要則</button>
-      <button class="nav-btn" onclick="switchSlide(4)" title="薦髂三角與骨縫探查"><span class="kbd">F5</span> 薦髂三角</button>
-      <button class="nav-btn" onclick="switchSlide(5)" title="核心原理與力學"><span class="kbd">F6</span> 核心原理</button>
-      <button class="nav-btn" onclick="switchSlide(6)" title="施作者站姿對比"><span class="kbd">F7</span> 站姿對比</button>
-      <button class="nav-btn" onclick="switchSlide(7)" title="五體投地俯臥評估"><span class="kbd">F8</span> 俯臥評估</button>
+      <button class="nav-btn active" onclick="switchSlide(0)" title="課堂圖庫"><span class="kbd">F1</span> 圖庫影片</button>
+      <button class="nav-btn" onclick="switchSlide(1)" title="課堂參考教學影片"><span class="kbd">F2</span> 參考影片</button>
+      <button class="nav-btn" onclick="switchSlide(2)" title="3D骨盆結構與歪斜"><span class="kbd">F3</span> 3D骨盆</button>
+      <button class="nav-btn" onclick="switchSlide(3)" title="推髖關節五大重點"><span class="kbd">F4</span> 五大重點</button>
+      <button class="nav-btn" onclick="switchSlide(4)" title="推髖三要則與心法"><span class="kbd">F5</span> 三要則</button>
+      <button class="nav-btn" onclick="switchSlide(5)" title="薦髂三角與骨縫探查"><span class="kbd">F6</span> 薦髂三角</button>
+      <button class="nav-btn" onclick="switchSlide(6)" title="核心原理與力學"><span class="kbd">F7</span> 核心原理</button>
+      <button class="nav-btn" onclick="switchSlide(7)" title="施作者站姿對比"><span class="kbd">F8</span> 站姿對比</button>
+      <button class="nav-btn" onclick="switchSlide(8)" title="五體投地俯臥評估"><span class="kbd">F9</span> 俯臥評估</button>
     </nav>
   </div>
 </header>
@@ -947,64 +1139,22 @@ footer {
 
   <!-- Slide 6: 課堂原始圖庫與參考影片 -->
   <section class="slide-section active" id="slide-6">
-    <div class="content-grid-2">
-      <div class="panel">
+    <div class="f1-layout">
+      <div class="panel f1-gallery">
         <div class="panel-header">
           <div class="panel-title">📚 整復課堂原始講義與照片素材 (點擊看大圖)</div>
           <div class="panel-tag">素材庫共 12 張</div>
         </div>
-
         <div class="media-gallery" id="gallery-container">
           <!-- 動態載入圖片 -->
         </div>
       </div>
-
-      <div class="panel" style="background: rgba(15, 23, 42, 0.95);">
-        <div class="panel-header">
-          <div class="panel-title">🎬 參考課程教學影片（薦髂關節調理復位）</div>
-          <div class="panel-tag">YouTube 影片</div>
-        </div>
-
-        <div style="position: relative; border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-bottom: 16px; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
-          <!-- 離線高解析度縮圖與播放按鈕卡片 -->
-          <div style="position: relative; width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-            <img src="整復/youtube_thumb.jpg" onerror="this.onerror=null; this.src='youtube_thumb.jpg';" 
-                 alt="何訓誠老師教學影片縮圖" 
-                 style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.78);">
-            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(10,14,23,0.85) 100%);"></div>
-            
-            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
-               style="position: absolute; display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.25s;">
-              <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #b91c1c); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(239,68,68,0.7); margin-bottom: 10px;">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-              <div style="background: rgba(15,23,42,0.88); border: 1px solid var(--accent-gold); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
-                ▶️ 前往 YouTube 觀看高清完整課程
-              </div>
-            </a>
-          </div>
-          <div style="padding: 10px 14px; background: rgba(15, 23, 42, 0.95); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-color);">
-            <span style="font-size: 15px; color: var(--text-muted);">💡 雙擊 HTML 離線環境專用外鏈播放（避免瀏覽器沙盒限制）</span>
-            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
-               style="color: var(--accent-cyan); font-size: 15px; text-decoration: underline; font-weight: 600;">
-              在新視窗開啟 ↗
-            </a>
-          </div>
-        </div>
-
-        <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; border: 1px solid var(--border-color);">
-          <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">⏱️ 影片精華實操節點回顧：</div>
-          <div style="font-size: 16px; color: var(--text-muted); line-height: 1.8;">
-            • <b>01:20</b> 俯臥五體投地觀察（中軸歪斜15度、小腿外翻、月餅面與小籠包）<br>
-            • <b>02:30</b> 摔撞板塊判定與推髖五點定位<br>
-            • <b>04:10</b> 施術者站姿與核心重心前送技巧（手肘打直）<br>
-            • <b>05:40</b> 尋找等腰三角基準點與 S3 / 骨縫懸崖邊筋結珠珠<br>
-            • <b>09:15</b> 現場推髖操作（掌骨推髂棘上端、鎖肩胛骨）<br>
-            • <b>10:30</b> 術後成果檢驗：臀形即刻對稱、長短腳落差由兩三指平正至平行！
-          </div>
-        </div>
-      </div>
     </div>
+  </section>
+
+  <!-- Slide V: 課堂參考教學影片（獨立頁） -->
+  <section class="slide-section" id="slide-video">
+    <div class="video-slot" data-variant="full"></div>
   </section>
 
   <!-- Slide 2: 3D 骨盆立體力學展示與歪斜模擬 -->
@@ -1138,7 +1288,7 @@ footer {
       </div>
 
       <!-- 右側 詳解與施力圖示 -->
-      <div class="panel" style="background: rgba(15, 23, 42, 0.95); justify-content: space-between;">
+      <div class="panel" style="background: rgba(15, 23, 42, 0.95);">
         <div class="panel-header">
           <div class="panel-title" id="point-detail-title">📍 重點一：髂後上脊 (PSIS) 施術要領</div>
           <div class="panel-tag" id="point-detail-tag">按鍵 [1]</div>
@@ -1161,100 +1311,6 @@ footer {
             </div>
           </div>
 
-          <!-- 俯視動態示意（橫式放大版）：患者趴臥姿態 + 骨盆歪斜→回正動畫 + 施力點與方向
-               說明：主體圖形（床、人形剪影、骨架動畫、標記點、箭頭線）統一包在同一個
-               transform="translate(0,250) rotate(-90)" 群組內，直接沿用原本直式座標，
-               靠群組旋轉變成橫式俯視圖（頭在左、腳在右），不需重算每個動畫關鍵影格座標。
-               箭頭文字與床邊說明文字則放在旋轉群組之外，避免文字跟著轉向而難以閱讀。 -->
-          <svg viewBox="0 0 256 206" style="width: 100%; height: 300px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid var(--border-color);">
-            <defs>
-              <marker id="force-arrow-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/>
-              </marker>
-            </defs>
-            <rect width="256" height="206" fill="transparent"/>
-            <text x="128" y="199" text-anchor="middle" fill="#64748b" font-size="11">俯視：患者趴臥於治療床（左：頭側　右：腳側）</text>
-
-            <g transform="translate(0,250) rotate(-90)">
-              <!-- 治療床 -->
-              <rect x="55" y="8" width="190" height="238" rx="20" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
-
-              <!-- 人形剪影（半透明，示意趴臥姿態） -->
-              <g fill="rgba(148,163,184,0.14)" stroke="rgba(148,163,184,0.3)" stroke-width="1.5">
-                <ellipse cx="150" cy="35" rx="18" ry="22"/>
-                <path d="M 108 65 Q 150 50 192 65 L 185 120 Q 150 132 115 120 Z"/>
-                <path d="M 115 120 Q 150 140 185 120 L 172 190 Q 150 202 128 190 Z"/>
-                <line x1="134" y1="190" x2="128" y2="236" stroke-width="7" stroke-linecap="round"/>
-                <line x1="166" y1="190" x2="172" y2="236" stroke-width="7" stroke-linecap="round"/>
-              </g>
-
-              <!-- 中軸垂直基準虛線 -->
-              <line x1="150" y1="15" x2="150" y2="240" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4"/>
-
-              <!-- 骨盆骨架漸進式動畫：大S歪斜 → 小S緩解 → 直線回正（三階段漸變，而非二元切換） -->
-              <g id="skeleton-progressive">
-                <line x1="120" y1="92" x2="178" y2="100" stroke="#ef4444" stroke-width="3.5">
-                  <animate attributeName="x1" values="120;120;121;121;122;122;120" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y1" values="92;92;94;94;96;96;92" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="x2" values="178;178;178;178;178;178;178" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y2" values="100;100;98;98;96;96;100" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="stroke" values="#ef4444;#ef4444;#eab308;#eab308;#10b981;#10b981;#ef4444" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </line>
-
-                <path fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="4,2"
-                      d="M 150 100 C 168 125, 132 150, 152 178">
-                  <animate attributeName="d" dur="7s" repeatCount="indefinite"
-                    keyTimes="0;0.12;0.30;0.42;0.60;0.85;1"
-                    values="M 150 100 C 168 125, 132 150, 152 178;
-                            M 150 100 C 168 125, 132 150, 152 178;
-                            M 150 100 C 158 125, 142 150, 150 178;
-                            M 150 100 C 158 125, 142 150, 150 178;
-                            M 150 100 C 150 125, 150 150, 150 178;
-                            M 150 100 C 150 125, 150 150, 150 178;
-                            M 150 100 C 168 125, 132 150, 152 178"/>
-                </path>
-
-                <polygon points="112,150 196,166 180,208 128,196" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.5">
-                  <animate attributeName="points" dur="7s" repeatCount="indefinite"
-                    keyTimes="0;0.12;0.30;0.42;0.60;0.85;1"
-                    values="112,150 196,166 180,208 128,196;
-                            112,150 196,166 180,208 128,196;
-                            114,155 190,163 179,205 125,199;
-                            114,155 190,163 179,205 125,199;
-                            116,160 184,160 178,202 122,202;
-                            116,160 184,160 178,202 122,202;
-                            112,150 196,166 180,208 128,196"/>
-                  <animate attributeName="stroke" values="#f59e0b;#f59e0b;#eab308;#eab308;#10b981;#10b981;#f59e0b" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="fill" values="rgba(245,158,11,0.22);rgba(245,158,11,0.22);rgba(234,179,8,0.2);rgba(234,179,8,0.2);rgba(16,185,129,0.2);rgba(16,185,129,0.2);rgba(245,158,11,0.22)" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </polygon>
-
-                <line x2="128" y2="236" stroke="#94a3b8" stroke-width="5" x1="134" y1="196">
-                  <animate attributeName="x1" values="134;134;132;132;130;130;134" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y1" values="196;196;199;199;202;202;196" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </line>
-
-                <line stroke="#94a3b8" stroke-width="5" x1="176" y1="208" x2="183" y2="236">
-                  <animate attributeName="x1" values="176;176;173;173;170;170;176" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y1" values="208;208;205;205;202;202;208" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="x2" values="183;183;178;178;172;172;183" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </line>
-              </g>
-
-              <!-- 動態施力點標記（脈動紅點，位置隨重點切換） -->
-              <circle id="svg-mark-point" cx="118" cy="153" r="8" fill="#ef4444" stroke="#fff" stroke-width="2">
-                <animate attributeName="r" values="6.5;10;6.5" dur="1.4s" repeatCount="indefinite"/>
-              </circle>
-
-              <!-- 施力方向箭頭線（隨群組一起旋轉，箭頭文字另外置於群組外保持水平） -->
-              <g id="svg-arrow-group">
-                <animate attributeName="opacity" values="1;0.2;1" dur="0.9s" repeatCount="indefinite"/>
-                <line id="svg-arrow-line" x1="118" y1="153" x2="90" y2="180" stroke="#f59e0b" stroke-width="4" marker-end="url(#force-arrow-head)"/>
-              </g>
-            </g>
-
-            <!-- 施力方向文字標籤（置於旋轉群組外，保持水平易讀，位置由 JS 依旋轉公式換算） -->
-            <text id="svg-arrow-text" x="188" y="107" fill="#f59e0b" font-size="13" font-weight="700">施力方向 ↙</text>
-          </svg>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px;">
@@ -1314,7 +1370,7 @@ footer {
         </div>
         <div style="font-size: 18px; line-height: 1.8; color: #cbd5e1;">
           <p><b style="color: var(--accent-green);">柔中帶勁・身隨意動：</b></p>
-          <p>影片中老師再三強調：「力道輕輕的就好，太大力患者會不舒服，而且你會找不到它的感覺！」：</p>
+          <p>力道輕輕即可。用力過大會讓患者不舒服，也會讓施術者失去對組織的感覺：</p>
           <ul style="margin: 12px 0 12px 20px; font-size: 17px;">
             <li>力量來自於<b>施術者全身重心的輕輕前送</b></li>
             <li>手肘保持伸直，不做局部屈伸推撞</li>
@@ -1674,12 +1730,13 @@ footer {
 <!-- 圖片放大燈箱 Lightbox -->
 <div id="lightbox" onclick="closeLightbox()">
   <img id="lightbox-img" src="" alt="放大圖">
+  <div id="lightbox-caption"></div>
 </div>
 
 <!-- 底部狀態列與按鍵指引 -->
 <footer>
   <div class="footer-left">
-    <span id="slide-indicator" style="color: var(--accent-gold); font-weight: bold;">[1/8] 課堂圖庫與影片</span> |
+    <span id="slide-indicator" style="color: var(--accent-gold); font-weight: bold;">[1/9] 課堂圖庫</span> |
     <span style="font-size: 13px; opacity: 0.85; color: #cbd5e1;">3D 骨骼模型出處：BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</span>
   </div>
 
@@ -1701,7 +1758,8 @@ const navBtns = document.querySelectorAll('.nav-btn');
 const slideIndicator = document.getElementById('slide-indicator');
 
 const slideNames = [
-  "課堂圖庫與影片",
+  "課堂圖庫",
+  "課堂參考教學影片",
   "3D骨盆結構與歪斜",
   "推髖關節五大重點",
   "推髖三要則與心法",
@@ -1862,9 +1920,6 @@ const pointDetails = [
     force: "掌根或大魚際抵住髂後上脊內側緣，順應薦骨弧度向外下方以波浪律動緩慢推送。",
     touch: "常可摸到懸崖邊之隆起硬結或骨縫落差。",
     relief: "解除同側腰臀牽拉感，即刻改善雙腿長短差。",
-    svgX: 118, svgY: 153,
-    arrowX: 146, arrowY: 180,
-    arrowText: "施力方向 ↘"
   },
   {
     title: "📍 重點二：髂後下脊 (PIIS) 施術要領",
@@ -1872,9 +1927,6 @@ const pointDetails = [
     force: "以拇指指腹或疊掌置於 PIIS 下緣，朝向前上方配合患者吐氣輕柔推送。",
     touch: "深層薦骨結節韌帶張力緊繃，常伴有壓痛點。",
     relief: "釋放薦骨下端卡鎖，減輕坐骨神經走行區張力。",
-    svgX: 138, svgY: 192,
-    arrowX: 145, arrowY: 160,
-    arrowText: "施力方向 ↑"
   },
   {
     title: "📍 重點三：大轉子 (Greater Trochanter) 施術要領",
@@ -1882,9 +1934,6 @@ const pointDetails = [
     force: "雙手掌根環抱大轉子外側，手肘打直，身體重心由外向內下方緩慢擠壓旋正。",
     touch: "大轉子明顯向外膨出，臀中肌與梨狀肌緊繃呈條索狀。",
     relief: "使股骨頭深納入髖臼，立即平衡雙下肢長短與內外旋角度。",
-    svgX: 100, svgY: 178,
-    arrowX: 130, arrowY: 165,
-    arrowText: "向內上方推入 ↗"
   },
   {
     title: "📍 重點四：坐骨 / 坐骨結節 (Ischium) 施術要領",
@@ -1892,9 +1941,6 @@ const pointDetails = [
     force: "掌根穩固扣住坐骨結節後下緣，沿人體長軸向前上方輕推，展平骨盆後部板塊。",
     touch: "臀肌深部厚實骨塊，兩側高低與深度常有顯著不對稱。",
     relief: "調整骨盆前後傾角，放鬆大腿後側膕繩肌起點。",
-    svgX: 148, svgY: 202,
-    arrowX: 152, arrowY: 172,
-    arrowText: "向前上方送 ↑"
   },
   {
     title: "📍 重點五：髂脊上端 (Iliac Crest) 施術要領",
@@ -1902,9 +1948,6 @@ const pointDetails = [
     force: "一手鎖定對側肩胛骨，另一手掌根鎖定髂脊上端，由後向前下方大面積深透推動。",
     touch: "腰方肌與腹橫肌附著處，骨脊頂部通常偏高且緊硬。",
     relief: "帶動整個髂骨板塊回旋，恢復骨盆對稱水平面。",
-    svgX: 170, svgY: 150,
-    arrowX: 148, arrowY: 178,
-    arrowText: "向前下方送 ↙"
   }
 ];
 
@@ -1928,26 +1971,6 @@ function selectPoint(num) {
   document.getElementById('point-detail-touch').textContent = d.touch;
   document.getElementById('point-detail-relief').textContent = d.relief;
 
-  // 更新 SVG 標記（施力點紅點 + 方向箭頭，部位文字標籤已移除，改以動態骨架示意）
-  const svgMark = document.getElementById('svg-mark-point');
-  const svgLine = document.getElementById('svg-arrow-line');
-  const svgArrowText = document.getElementById('svg-arrow-text');
-
-  if (svgMark) {
-    svgMark.setAttribute('cx', d.svgX);
-    svgMark.setAttribute('cy', d.svgY);
-    svgLine.setAttribute('x1', d.svgX);
-    svgLine.setAttribute('y1', d.svgY);
-    svgLine.setAttribute('x2', d.arrowX);
-    svgLine.setAttribute('y2', d.arrowY);
-
-    // 箭頭線仍在 translate(0,250) rotate(-90) 的群組內（沿用原始直式座標即可自動轉正）。
-    // 箭頭文字則獨立放在群組外以維持水平好讀，座標需依同一旋轉公式換算：
-    // 外層X = 原始arrowY，外層Y = 250 - 原始arrowX，再加上小偏移避開箭頭尖端。
-    svgArrowText.setAttribute('x', d.arrowY + 8);
-    svgArrowText.setAttribute('y', (250 - d.arrowX) + 3);
-    svgArrowText.textContent = d.arrowText;
-  }
 }
 
 function nextPoint() {
@@ -1977,19 +2000,71 @@ const imageList = [
 function initGallery() {
   const container = document.getElementById('gallery-container');
   if (!container) return;
-  container.innerHTML = imageList.map(img => `
-    <div class="gallery-thumb" onclick="openLightbox('整復/${img.file}')">
-      <img src="整復/${img.file}" onerror="this.onerror=null; this.src='${img.file}';" alt="${img.name}">
+  container.innerHTML = imageList.map((img, i) => `
+    <div class="gallery-thumb" onclick="openLightbox(${i})">
+      <img src="${img.file}" alt="${img.name}">
       <div class="label">${img.name}</div>
     </div>
   `).join('');
 }
 
-function openLightbox(src) {
-  const lb = document.getElementById('lightbox');
-  const img = document.getElementById('lightbox-img');
-  img.src = src;
-  lb.classList.add('show');
+// ==================== 4-1. 影片板塊（F1 / F2 共用） ====================
+const VIDEO_URL = "https://www.youtube.com/watch?v=6v7ZiSidOIA";
+const videoNotes = [
+  ["01:20", "俯臥五體投地觀察（中軸歪斜15度、小腿外翻、月餅面與小籠包）"],
+  ["02:30", "摔撞板塊判定與推髖五點定位"],
+  ["04:10", "施術者站姿與核心重心前送技巧（手肘打直）"],
+  ["05:40", "尋找等腰三角基準點與 S3 / 骨縫懸崖邊筋結珠珠"],
+  ["09:15", "現場推髖操作（掌骨推髂棘上端、鎖肩胛骨）"],
+  ["10:30", "術後成果檢驗：臀形即刻對稱、長短腳落差由兩三指平正至平行！"]
+];
+
+function initVideoSlots() {
+  const notesHtml = videoNotes.map(([t, text]) => `<li><b>${t}</b>${text}</li>`).join('');
+  document.querySelectorAll('.video-slot').forEach(slot => {
+    slot.innerHTML = `
+      <div class="video-block">
+        <div class="vb-player">
+          <img src="youtube_thumb.jpg" alt="何訓誠老師教學影片縮圖">
+          <div class="vb-shade"></div>
+          <a class="vb-play" href="${VIDEO_URL}" target="_blank" rel="noopener noreferrer">
+            <span class="vb-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </span>
+            <span class="vb-cta">▶️ 前往 YouTube 觀看高清完整課程</span>
+          </a>
+          <div class="vb-bar">
+            <span>💡 點擊即於新視窗開啟影片</span>
+            <a href="${VIDEO_URL}" target="_blank" rel="noopener noreferrer">在新視窗開啟 ↗</a>
+          </div>
+        </div>
+        <div class="vb-notes">
+          <div class="vb-title">🎬 參考課程教學影片（薦髂關節調理復位）</div>
+          <div class="vb-tag">影片精華實操節點回顧</div>
+          <ul class="vb-list">${notesHtml}</ul>
+        </div>
+      </div>`;
+  });
+}
+
+let lightboxIndex = 0;
+
+function showLightboxImage(index) {
+  const n = imageList.length;
+  lightboxIndex = (index + n) % n; // 循環切換：最後一張的下一張回到第一張
+  const item = imageList[lightboxIndex];
+  document.getElementById('lightbox-img').src = item.file;
+  document.getElementById('lightbox-img').alt = item.name;
+  document.getElementById('lightbox-caption').textContent = `${lightboxIndex + 1} / ${n}　${item.name}`;
+}
+
+function openLightbox(index) {
+  showLightboxImage(index);
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function stepLightbox(delta) {
+  showLightboxImage(lightboxIndex + delta);
 }
 
 function closeLightbox() {
@@ -2027,7 +2102,7 @@ function init3D() {
 
   // 鏡頭初始位置與朝向：重新框取模型，確保正常態與歪斜態皆不爆版
   camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-  camera.position.set(0, 0.8, 8.2);
+  camera.position.set(3.529, 0.594, -6.453); // 預設視角（使用者指定）
 
   renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), antialias: true, alpha: false });
   renderer.setSize(width, height);
@@ -2047,7 +2122,7 @@ function init3D() {
     controls.maxPolarAngle = Math.PI / 2 + 0.2;
     controls.minDistance = 2.5;
     controls.maxDistance = 14;
-    controls.target.set(0, 0.2, 0);
+    controls.target.set(1.145, 0.086, 1.399);
   }
 
   // 光照系統：中性自然象牙柔光 + 半球環境光 + 輪廓冷光 + 投影陰影
@@ -2295,10 +2370,13 @@ function addPinMarkerWithLabel(parent, x, y, z, labelText, colorHex, offset) {
   pinGroup.add(arrow);
 
   // 獨立 Canvas 繪製之高清晰藥丸標籤 Sprite
+  // 以 4 倍解析度繪製（下方座標仍用 320×70 基準），放大鏡頭時文字才不會糊
+  const LABEL_SCALE = 4;
   const canvas = document.createElement('canvas');
-  canvas.width = 320;
-  canvas.height = 70;
+  canvas.width = 320 * LABEL_SCALE;
+  canvas.height = 70 * LABEL_SCALE;
   const ctx = canvas.getContext('2d');
+  ctx.scale(LABEL_SCALE, LABEL_SCALE);
 
   // 底色與描邊
   ctx.fillStyle = 'rgba(10, 15, 29, 0.88)';
@@ -2323,6 +2401,7 @@ function addPinMarkerWithLabel(parent, x, y, z, labelText, colorHex, offset) {
   ctx.fillText(labelText, 48, 36);
 
   const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = renderer ? renderer.capabilities.getMaxAnisotropy() : 1; // 傾斜視角時仍保持清晰
   const spriteMat = new THREE.SpriteMaterial({ map: tex, depthTest: false });
   const sprite = new THREE.Sprite(spriteMat);
   sprite.scale.set(0.42, 0.092, 1);
@@ -2415,6 +2494,8 @@ function animate3D() {
 
 // 設置骨盆狀態 (正常 vs 歪斜)
 function setPelvisMode(mode) {
+  // 三個模式切換時鏡頭回到原本的正面視角；「鏡頭重置」才回到指定的預設視角
+  tweenCamera(0, 0.8, 8.2, 0, 0.2, 0);
   currentPelvisState = mode;
   const tag = document.getElementById('model-status-tag');
   const btnNeutral = document.getElementById('btn-mode-neutral');
@@ -2430,8 +2511,8 @@ function setPelvisMode(mode) {
 
     if (isRealAnatomyLoaded) {
       // 真實解剖骨盆：左骨盆繞薦髂關節上提前旋、應力發紅
-      leftPelvis.position.set(0.123 - 0.04, 0.149 + 0.08, -0.108 + 0.04);
-      leftPelvis.rotation.set(0.12, 0.08, 0.14);
+      leftPelvis.position.set(0.103, 0.189, -0.088);
+      leftPelvis.rotation.set(0.06, 0.04, 0.07);
 
       if (realMeshHipL && realMeshHipL.material) {
         realMeshHipL.material.emissive = new THREE.Color(0x7f1d1d);
@@ -2439,35 +2520,35 @@ function setPelvisMode(mode) {
       }
 
       // 右骨盆相對下沉代償
-      rightPelvis.position.set(-0.110 + 0.02, 0.183 - 0.04, -0.132 - 0.02);
-      rightPelvis.rotation.set(-0.04, -0.03, -0.06);
+      rightPelvis.position.set(-0.100, 0.163, -0.142);
+      rightPelvis.rotation.set(-0.02, -0.015, -0.03);
 
       // 薦骨扭轉偏歪
-      sacrumMesh.rotation.set(0.04, 0.06, 0.07);
+      sacrumMesh.rotation.set(0.02, 0.03, 0.035);
 
       // 腰椎代償性側彎
       lumbarSpine.forEach((v, idx) => {
         if (v) {
-          v.position.x = Math.sin(idx * 0.6) * 0.035;
-          v.rotation.z = -idx * 0.025;
+          v.position.x = Math.sin(idx * 0.6) * 0.0175;
+          v.rotation.z = -idx * 0.0125;
         }
       });
     } else {
       // 幾何體版本
-      leftPelvis.position.set(-1.1, 0.28, 0.15);
-      leftPelvis.rotation.set(0.15, 0.1, 0.18);
+      leftPelvis.position.set(-0.55, 0.14, 0.075);
+      leftPelvis.rotation.set(0.075, 0.05, 0.09);
       leftPelvis.traverse(child => {
         if (child.isMesh && child.material) {
           child.material.emissive = new THREE.Color(0x7f1d1d);
           child.material.emissiveIntensity = 0.35;
         }
       });
-      rightPelvis.position.set(1.1, -0.15, -0.1);
-      rightPelvis.rotation.set(-0.05, -0.05, -0.1);
-      sacrumMesh.rotation.set(Math.PI, 0.15, 0.12);
+      rightPelvis.position.set(0.55, -0.075, -0.05);
+      rightPelvis.rotation.set(-0.025, -0.025, -0.05);
+      sacrumMesh.rotation.set(Math.PI, 0.075, 0.06);
       lumbarSpine.forEach((v, idx) => {
-        v.position.x = Math.sin(idx * 0.5) * 0.18;
-        v.rotation.z = -idx * 0.05;
+        v.position.x = Math.sin(idx * 0.5) * 0.09;
+        v.rotation.z = -idx * 0.025;
       });
     }
   } else {
@@ -2555,25 +2636,25 @@ function triggerReductionAnimation() {
     // 線性插值回正
     const t = 1 - progress;
     if (isRealAnatomyLoaded) {
-      leftPelvis.position.set(0.123 - 0.04 * t, 0.149 + 0.08 * t, -0.108 + 0.04 * t);
-      leftPelvis.rotation.set(0.12 * t, 0.08 * t, 0.14 * t);
-      rightPelvis.position.set(-0.110 + 0.02 * t, 0.183 - 0.04 * t, -0.132 - 0.02 * t);
-      rightPelvis.rotation.set(-0.04 * t, -0.03 * t, -0.06 * t);
-      sacrumMesh.rotation.set(0.04 * t, 0.06 * t, 0.07 * t);
+      leftPelvis.position.set(0.123 - 0.02 * t, 0.149 + 0.04 * t, -0.108 + 0.02 * t);
+      leftPelvis.rotation.set(0.06 * t, 0.04 * t, 0.07 * t);
+      rightPelvis.position.set(-0.110 + 0.01 * t, 0.183 - 0.02 * t, -0.132 - 0.01 * t);
+      rightPelvis.rotation.set(-0.02 * t, -0.015 * t, -0.03 * t);
+      sacrumMesh.rotation.set(0.02 * t, 0.03 * t, 0.035 * t);
       lumbarSpine.forEach((v, idx) => {
         if (v) {
-          v.position.x = Math.sin(idx * 0.6) * 0.035 * t;
-          v.rotation.z = -idx * 0.025 * t;
+          v.position.x = Math.sin(idx * 0.6) * 0.0175 * t;
+          v.rotation.z = -idx * 0.0125 * t;
         }
       });
     } else {
-      leftPelvis.position.y = 0.28 * t;
-      leftPelvis.rotation.z = 0.18 * t;
-      rightPelvis.position.y = -0.15 * t;
-      sacrumMesh.rotation.z = 0.12 * t;
+      leftPelvis.position.y = 0.14 * t;
+      leftPelvis.rotation.z = 0.09 * t;
+      rightPelvis.position.y = -0.075 * t;
+      sacrumMesh.rotation.z = 0.06 * t;
       lumbarSpine.forEach((v, idx) => {
-        v.position.x = Math.sin(idx * 0.5) * 0.18 * t;
-        v.rotation.z = -idx * 0.05 * t;
+        v.position.x = Math.sin(idx * 0.5) * 0.09 * t;
+        v.rotation.z = -idx * 0.025 * t;
       });
     }
   }, 25);
@@ -2581,7 +2662,7 @@ function triggerReductionAnimation() {
 
 function reset3DCamera() {
   if (!camera || !controls) return;
-  tweenCamera(0, 0.8, 8.2, 0, 0.2, 0);
+  tweenCamera(3.529, 0.594, -6.453, 1.145, 0.086, 1.399);
 }
 
 // 聚焦部位鏡頭平滑過渡
@@ -2635,7 +2716,12 @@ function tweenCamera(tx, ty, tz, cx, cy, cz) {
 // ==================== 6. 鍵盤快速鍵全域監聽 ====================
 window.addEventListener('keydown', (e) => {
   // Let sliders and editable fields retain their native keyboard interaction.
-  if (e.target.matches('input, textarea, select, [contenteditable="true"]') && !/^F[1-8]$/.test(e.key)) return;
+  if (e.target.matches('input, textarea, select, [contenteditable="true"]') && !/^F[1-9]$/.test(e.key)) return;
+  // 燈箱開啟時：左右鍵 / PageUp、PageDown 切換上一張、下一張（不翻投影片）
+  if (document.getElementById('lightbox').classList.contains('show')) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stepLightbox(1); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); stepLightbox(-1); return; }
+  }
   // 如果按下 ESC 或 Space，關閉所有 Overlay
   if (e.key === 'Escape' || e.code === 'Space') {
     closeSpotlight();
@@ -2659,7 +2745,7 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // F1 ~ F8 切換投影片
+  // F1 ~ F9 切換投影片
   if (e.key.startsWith('F') && e.key.length === 2) {
     const fNum = parseInt(e.key[1]);
     if (fNum >= 1 && fNum <= slides.length) {
@@ -2710,6 +2796,7 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
   selectPoint(1);
   initGallery();
+  initVideoSlots();
   setTimeout(init3D, 200);
 });
 </script>
