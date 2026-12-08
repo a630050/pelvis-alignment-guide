@@ -975,6 +975,22 @@ footer {
   box-shadow: 0 0 40px rgba(0,0,0,0.8);
 }
 
+#lightbox-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-color);
+  color: #e2e8f0;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* 響應與投影機常見解析度調適 (1280x720, 1024x768) */
 @media (max-width: 1440px) {
   .nav-btn {
@@ -1808,6 +1824,7 @@ footer {
 <!-- 圖片放大燈箱 Lightbox -->
 <div id="lightbox" onclick="closeLightbox()">
   <img id="lightbox-img" src="" alt="放大圖">
+  <div id="lightbox-caption"></div>
 </div>
 
 <!-- 底部狀態列與按鍵指引 -->
@@ -2112,8 +2129,8 @@ const imageList = [
 function initGallery() {
   const container = document.getElementById('gallery-container');
   if (!container) return;
-  container.innerHTML = imageList.map(img => `
-    <div class="gallery-thumb" onclick="openLightbox('${img.file}')">
+  container.innerHTML = imageList.map((img, i) => `
+    <div class="gallery-thumb" onclick="openLightbox(${i})">
       <img src="${img.file}" alt="${img.name}">
       <div class="label">${img.name}</div>
     </div>
@@ -2159,11 +2176,24 @@ function initVideoSlots() {
   });
 }
 
-function openLightbox(src) {
-  const lb = document.getElementById('lightbox');
-  const img = document.getElementById('lightbox-img');
-  img.src = src;
-  lb.classList.add('show');
+let lightboxIndex = 0;
+
+function showLightboxImage(index) {
+  const n = imageList.length;
+  lightboxIndex = (index + n) % n; // 循環切換：最後一張的下一張回到第一張
+  const item = imageList[lightboxIndex];
+  document.getElementById('lightbox-img').src = item.file;
+  document.getElementById('lightbox-img').alt = item.name;
+  document.getElementById('lightbox-caption').textContent = `${lightboxIndex + 1} / ${n}　${item.name}`;
+}
+
+function openLightbox(index) {
+  showLightboxImage(index);
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function stepLightbox(delta) {
+  showLightboxImage(lightboxIndex + delta);
 }
 
 function closeLightbox() {
@@ -2810,6 +2840,11 @@ function tweenCamera(tx, ty, tz, cx, cy, cz) {
 window.addEventListener('keydown', (e) => {
   // Let sliders and editable fields retain their native keyboard interaction.
   if (e.target.matches('input, textarea, select, [contenteditable="true"]') && !/^F[1-9]$/.test(e.key)) return;
+  // 燈箱開啟時：左右鍵 / PageUp、PageDown 切換上一張、下一張（不翻投影片）
+  if (document.getElementById('lightbox').classList.contains('show')) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stepLightbox(1); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); stepLightbox(-1); return; }
+  }
   // 如果按下 ESC 或 Space，關閉所有 Overlay
   if (e.key === 'Escape' || e.code === 'Space') {
     closeSpotlight();
