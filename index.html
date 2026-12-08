@@ -775,6 +775,196 @@ footer {
   text-overflow: ellipsis;
 }
 
+/* ===== F1 / F2 影片板塊與圖庫排版 ===== */
+.f1-layout, .f2-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+.f1-gallery {
+  flex: 0 0 auto;
+}
+.f1-gallery .media-gallery {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.f1-gallery .gallery-thumb img {
+  height: 135px;
+}
+.f2-inner {
+  flex: 1;
+  min-height: 0;
+}
+.video-slot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.video-slot[data-variant="compact"] {
+  flex: 0 0 250px;
+}
+.video-block {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+.vb-player {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 60%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.vb-player img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.78);
+}
+.vb-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(10,14,23,0.85) 100%);
+}
+.vb-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #fff;
+}
+.vb-play:hover .vb-btn {
+  transform: scale(1.08);
+}
+.vb-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(239,68,68,0.7);
+  margin-bottom: 10px;
+  transition: transform 0.25s;
+}
+.vb-cta {
+  background: rgba(15,23,42,0.88);
+  border: 1px solid var(--accent-gold);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.vb-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.92);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.vb-bar a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.vb-notes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.vb-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+.vb-tag {
+  font-size: 14px;
+  color: var(--accent-cyan);
+  margin-top: -6px;
+}
+.vb-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.vb-list li b {
+  color: #e2e8f0;
+  margin-right: 6px;
+}
+.video-block.compact {
+  padding: 10px 14px;
+  gap: 14px;
+}
+.video-block.compact .vb-title {
+  font-size: 16px;
+}
+.video-block.compact .vb-tag {
+  margin-top: -4px;
+  font-size: 13px;
+}
+.video-block.compact .vb-list {
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 10px;
+}
+.video-block.compact .vb-bar {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.video-block.compact .vb-btn {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+}
+.video-block.compact .vb-cta {
+  font-size: 14px;
+}
+
+@media (max-height: 800px) {
+  .f1-gallery .gallery-thumb img {
+    height: 100px;
+  }
+}
+
 #lightbox {
   position: fixed;
   inset: 0;
@@ -826,7 +1016,7 @@ footer {
   .slide-section {
     padding: var(--sp-2) var(--sp-3);
   }
-  #slide-2 > div {
+  #slide-2 .f2-inner {
     flex-direction: column !important;
   }
   #slide-2 #canvas-container {
@@ -947,69 +1137,24 @@ footer {
 
   <!-- Slide 6: 課堂原始圖庫與參考影片 -->
   <section class="slide-section active" id="slide-6">
-    <div class="content-grid-2">
-      <div class="panel">
+    <div class="f1-layout">
+      <div class="panel f1-gallery">
         <div class="panel-header">
           <div class="panel-title">📚 整復課堂原始講義與照片素材 (點擊看大圖)</div>
           <div class="panel-tag">素材庫共 12 張</div>
         </div>
-
         <div class="media-gallery" id="gallery-container">
           <!-- 動態載入圖片 -->
         </div>
       </div>
-
-      <div class="panel" style="background: rgba(15, 23, 42, 0.95);">
-        <div class="panel-header">
-          <div class="panel-title">🎬 參考課程教學影片（薦髂關節調理復位）</div>
-          <div class="panel-tag">YouTube 影片</div>
-        </div>
-
-        <div style="position: relative; border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-bottom: 16px; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
-          <!-- 離線高解析度縮圖與播放按鈕卡片 -->
-          <div style="position: relative; width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-            <img src="整復/youtube_thumb.jpg" onerror="this.onerror=null; this.src='youtube_thumb.jpg';" 
-                 alt="何訓誠老師教學影片縮圖" 
-                 style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.78);">
-            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(10,14,23,0.85) 100%);"></div>
-            
-            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
-               style="position: absolute; display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.25s;">
-              <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #b91c1c); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(239,68,68,0.7); margin-bottom: 10px;">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-              <div style="background: rgba(15,23,42,0.88); border: 1px solid var(--accent-gold); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
-                ▶️ 前往 YouTube 觀看高清完整課程
-              </div>
-            </a>
-          </div>
-          <div style="padding: 10px 14px; background: rgba(15, 23, 42, 0.95); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-color);">
-            <span style="font-size: 15px; color: var(--text-muted);">💡 雙擊 HTML 離線環境專用外鏈播放（避免瀏覽器沙盒限制）</span>
-            <a href="https://www.youtube.com/watch?v=6v7ZiSidOIA" target="_blank" rel="noopener noreferrer" 
-               style="color: var(--accent-cyan); font-size: 15px; text-decoration: underline; font-weight: 600;">
-              在新視窗開啟 ↗
-            </a>
-          </div>
-        </div>
-
-        <div style="background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; border: 1px solid var(--border-color);">
-          <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 8px;">⏱️ 影片精華實操節點回顧：</div>
-          <div style="font-size: 16px; color: var(--text-muted); line-height: 1.8;">
-            • <b>01:20</b> 俯臥五體投地觀察（中軸歪斜15度、小腿外翻、月餅面與小籠包）<br>
-            • <b>02:30</b> 摔撞板塊判定與推髖五點定位<br>
-            • <b>04:10</b> 施術者站姿與核心重心前送技巧（手肘打直）<br>
-            • <b>05:40</b> 尋找等腰三角基準點與 S3 / 骨縫懸崖邊筋結珠珠<br>
-            • <b>09:15</b> 現場推髖操作（掌骨推髂棘上端、鎖肩胛骨）<br>
-            • <b>10:30</b> 術後成果檢驗：臀形即刻對稱、長短腳落差由兩三指平正至平行！
-          </div>
-        </div>
-      </div>
+      <div class="video-slot" data-variant="full"></div>
     </div>
   </section>
 
   <!-- Slide 2: 3D 骨盆立體力學展示與歪斜模擬 -->
   <section class="slide-section" id="slide-2">
-    <div style="display: flex; gap: 20px; height: 100%;">
+    <div class="f2-layout">
+    <div class="f2-inner" style="display: flex; gap: 20px;">
       <!-- 左側 3D Canvas -->
       <div style="flex: 1.4; position: relative;">
         <div id="canvas-container">
@@ -1079,6 +1224,8 @@ footer {
           💡 <span class="cyan-text">互動操作</span>：點選「骨盆歪斜態」觀察左骨盆高提與脊柱代償；點選「推髖動態復位」體驗施力回槽動態。
         </div>
       </div>
+    </div>
+    <div class="video-slot" data-variant="compact"></div>
     </div>
   </section>
 
@@ -1978,11 +2125,51 @@ function initGallery() {
   const container = document.getElementById('gallery-container');
   if (!container) return;
   container.innerHTML = imageList.map(img => `
-    <div class="gallery-thumb" onclick="openLightbox('整復/${img.file}')">
-      <img src="整復/${img.file}" onerror="this.onerror=null; this.src='${img.file}';" alt="${img.name}">
+    <div class="gallery-thumb" onclick="openLightbox('${img.file}')">
+      <img src="${img.file}" alt="${img.name}">
       <div class="label">${img.name}</div>
     </div>
   `).join('');
+}
+
+// ==================== 4-1. 影片板塊（F1 / F2 共用） ====================
+const VIDEO_URL = "https://www.youtube.com/watch?v=6v7ZiSidOIA";
+const videoNotes = [
+  ["01:20", "俯臥五體投地觀察（中軸歪斜15度、小腿外翻、月餅面與小籠包）"],
+  ["02:30", "摔撞板塊判定與推髖五點定位"],
+  ["04:10", "施術者站姿與核心重心前送技巧（手肘打直）"],
+  ["05:40", "尋找等腰三角基準點與 S3 / 骨縫懸崖邊筋結珠珠"],
+  ["09:15", "現場推髖操作（掌骨推髂棘上端、鎖肩胛骨）"],
+  ["10:30", "術後成果檢驗：臀形即刻對稱、長短腳落差由兩三指平正至平行！"]
+];
+
+function initVideoSlots() {
+  const notesHtml = videoNotes.map(([t, text]) => `<li><b>${t}</b>${text}</li>`).join('');
+  document.querySelectorAll('.video-slot').forEach(slot => {
+    const compact = slot.dataset.variant === 'compact';
+    slot.innerHTML = `
+      <div class="video-block ${compact ? 'compact' : ''}">
+        <div class="vb-player">
+          <img src="youtube_thumb.jpg" alt="何訓誠老師教學影片縮圖">
+          <div class="vb-shade"></div>
+          <a class="vb-play" href="${VIDEO_URL}" target="_blank" rel="noopener noreferrer">
+            <span class="vb-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </span>
+            <span class="vb-cta">▶️ 前往 YouTube 觀看高清完整課程</span>
+          </a>
+          <div class="vb-bar">
+            <span>💡 點擊即於新視窗開啟影片</span>
+            <a href="${VIDEO_URL}" target="_blank" rel="noopener noreferrer">在新視窗開啟 ↗</a>
+          </div>
+        </div>
+        <div class="vb-notes">
+          <div class="vb-title">🎬 參考課程教學影片（薦髂關節調理復位）</div>
+          <div class="vb-tag">影片精華實操節點回顧</div>
+          <ul class="vb-list">${notesHtml}</ul>
+        </div>
+      </div>`;
+  });
 }
 
 function openLightbox(src) {
@@ -2710,6 +2897,7 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
   selectPoint(1);
   initGallery();
+  initVideoSlots();
   setTimeout(init3D, 200);
 });
 </script>
