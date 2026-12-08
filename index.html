@@ -776,7 +776,7 @@ footer {
 }
 
 /* ===== F1 / F2 影片板塊與圖庫排版 ===== */
-.f1-layout, .f2-layout {
+.f1-layout {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -791,19 +791,38 @@ footer {
   gap: 12px;
 }
 .f1-gallery .gallery-thumb img {
-  height: 135px;
+  height: clamp(120px, 22vh, 260px);
 }
-.f2-inner {
-  flex: 1;
-  min-height: 0;
+#slide-video .video-slot {
+  height: 100%;
+}
+#slide-video .video-block {
+  flex: 0 0 auto;
+  align-self: center;
+  align-items: center;
+  height: auto;
+  padding: 26px 30px;
+  gap: 32px;
+}
+#slide-video .vb-player {
+  height: auto;
+  width: 58%;
+  max-width: none;
+}
+#slide-video .vb-title {
+  font-size: 26px;
+}
+#slide-video .vb-tag {
+  font-size: 16px;
+}
+#slide-video .vb-list {
+  font-size: 19px;
+  line-height: 1.9;
 }
 .video-slot {
   flex: 1;
   min-height: 0;
   display: flex;
-}
-.video-slot[data-variant="compact"] {
-  flex: 0 0 250px;
 }
 .video-block {
   flex: 1;
@@ -930,40 +949,6 @@ footer {
   color: #e2e8f0;
   margin-right: 6px;
 }
-.video-block.compact {
-  padding: 10px 14px;
-  gap: 14px;
-}
-.video-block.compact .vb-title {
-  font-size: 16px;
-}
-.video-block.compact .vb-tag {
-  margin-top: -4px;
-  font-size: 13px;
-}
-.video-block.compact .vb-list {
-  font-size: 14px;
-  line-height: 1.5;
-  padding: 8px 10px;
-}
-.video-block.compact .vb-bar {
-  font-size: 12px;
-  padding: 5px 10px;
-}
-.video-block.compact .vb-btn {
-  width: 52px;
-  height: 52px;
-  margin-bottom: 6px;
-}
-.video-block.compact .vb-cta {
-  font-size: 14px;
-}
-
-@media (max-height: 800px) {
-  .f1-gallery .gallery-thumb img {
-    height: 100px;
-  }
-}
 
 #lightbox {
   position: fixed;
@@ -1016,7 +1001,7 @@ footer {
   .slide-section {
     padding: var(--sp-2) var(--sp-3);
   }
-  #slide-2 .f2-inner {
+  #slide-2 > div {
     flex-direction: column !important;
   }
   #slide-2 #canvas-container {
@@ -1120,14 +1105,15 @@ footer {
   <div class="header-nav-row">
     <nav class="nav-tabs">
       <!-- NOTE: 按鈕順序須與下方 slide-section 的 DOM 順序一致；section id 保留原編號以沿用既有 CSS -->
-      <button class="nav-btn active" onclick="switchSlide(0)" title="課堂圖庫與影片"><span class="kbd">F1</span> 圖庫影片</button>
-      <button class="nav-btn" onclick="switchSlide(1)" title="3D骨盆結構與歪斜"><span class="kbd">F2</span> 3D骨盆</button>
-      <button class="nav-btn" onclick="switchSlide(2)" title="推髖關節五大重點"><span class="kbd">F3</span> 五大重點</button>
-      <button class="nav-btn" onclick="switchSlide(3)" title="推髖三要則與心法"><span class="kbd">F4</span> 三要則</button>
-      <button class="nav-btn" onclick="switchSlide(4)" title="薦髂三角與骨縫探查"><span class="kbd">F5</span> 薦髂三角</button>
-      <button class="nav-btn" onclick="switchSlide(5)" title="核心原理與力學"><span class="kbd">F6</span> 核心原理</button>
-      <button class="nav-btn" onclick="switchSlide(6)" title="施作者站姿對比"><span class="kbd">F7</span> 站姿對比</button>
-      <button class="nav-btn" onclick="switchSlide(7)" title="五體投地俯臥評估"><span class="kbd">F8</span> 俯臥評估</button>
+      <button class="nav-btn active" onclick="switchSlide(0)" title="課堂圖庫"><span class="kbd">F1</span> 圖庫影片</button>
+      <button class="nav-btn" onclick="switchSlide(1)" title="課堂參考教學影片"><span class="kbd">F2</span> 參考影片</button>
+      <button class="nav-btn" onclick="switchSlide(2)" title="3D骨盆結構與歪斜"><span class="kbd">F3</span> 3D骨盆</button>
+      <button class="nav-btn" onclick="switchSlide(3)" title="推髖關節五大重點"><span class="kbd">F4</span> 五大重點</button>
+      <button class="nav-btn" onclick="switchSlide(4)" title="推髖三要則與心法"><span class="kbd">F5</span> 三要則</button>
+      <button class="nav-btn" onclick="switchSlide(5)" title="薦髂三角與骨縫探查"><span class="kbd">F6</span> 薦髂三角</button>
+      <button class="nav-btn" onclick="switchSlide(6)" title="核心原理與力學"><span class="kbd">F7</span> 核心原理</button>
+      <button class="nav-btn" onclick="switchSlide(7)" title="施作者站姿對比"><span class="kbd">F8</span> 站姿對比</button>
+      <button class="nav-btn" onclick="switchSlide(8)" title="五體投地俯臥評估"><span class="kbd">F9</span> 俯臥評估</button>
     </nav>
   </div>
 </header>
@@ -1147,14 +1133,17 @@ footer {
           <!-- 動態載入圖片 -->
         </div>
       </div>
-      <div class="video-slot" data-variant="full"></div>
     </div>
+  </section>
+
+  <!-- Slide V: 課堂參考教學影片（獨立頁） -->
+  <section class="slide-section" id="slide-video">
+    <div class="video-slot" data-variant="full"></div>
   </section>
 
   <!-- Slide 2: 3D 骨盆立體力學展示與歪斜模擬 -->
   <section class="slide-section" id="slide-2">
-    <div class="f2-layout">
-    <div class="f2-inner" style="display: flex; gap: 20px;">
+    <div style="display: flex; gap: 20px; height: 100%;">
       <!-- 左側 3D Canvas -->
       <div style="flex: 1.4; position: relative;">
         <div id="canvas-container">
@@ -1224,8 +1213,6 @@ footer {
           💡 <span class="cyan-text">互動操作</span>：點選「骨盆歪斜態」觀察左骨盆高提與脊柱代償；點選「推髖動態復位」體驗施力回槽動態。
         </div>
       </div>
-    </div>
-    <div class="video-slot" data-variant="compact"></div>
     </div>
   </section>
 
@@ -1826,7 +1813,7 @@ footer {
 <!-- 底部狀態列與按鍵指引 -->
 <footer>
   <div class="footer-left">
-    <span id="slide-indicator" style="color: var(--accent-gold); font-weight: bold;">[1/8] 課堂圖庫與影片</span> |
+    <span id="slide-indicator" style="color: var(--accent-gold); font-weight: bold;">[1/9] 課堂圖庫</span> |
     <span style="font-size: 13px; opacity: 0.85; color: #cbd5e1;">3D 骨骼模型出處：BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</span>
   </div>
 
@@ -1848,7 +1835,8 @@ const navBtns = document.querySelectorAll('.nav-btn');
 const slideIndicator = document.getElementById('slide-indicator');
 
 const slideNames = [
-  "課堂圖庫與影片",
+  "課堂圖庫",
+  "課堂參考教學影片",
   "3D骨盆結構與歪斜",
   "推髖關節五大重點",
   "推髖三要則與心法",
@@ -2146,9 +2134,8 @@ const videoNotes = [
 function initVideoSlots() {
   const notesHtml = videoNotes.map(([t, text]) => `<li><b>${t}</b>${text}</li>`).join('');
   document.querySelectorAll('.video-slot').forEach(slot => {
-    const compact = slot.dataset.variant === 'compact';
     slot.innerHTML = `
-      <div class="video-block ${compact ? 'compact' : ''}">
+      <div class="video-block">
         <div class="vb-player">
           <img src="youtube_thumb.jpg" alt="何訓誠老師教學影片縮圖">
           <div class="vb-shade"></div>
@@ -2822,7 +2809,7 @@ function tweenCamera(tx, ty, tz, cx, cy, cz) {
 // ==================== 6. 鍵盤快速鍵全域監聽 ====================
 window.addEventListener('keydown', (e) => {
   // Let sliders and editable fields retain their native keyboard interaction.
-  if (e.target.matches('input, textarea, select, [contenteditable="true"]') && !/^F[1-8]$/.test(e.key)) return;
+  if (e.target.matches('input, textarea, select, [contenteditable="true"]') && !/^F[1-9]$/.test(e.key)) return;
   // 如果按下 ESC 或 Space，關閉所有 Overlay
   if (e.key === 'Escape' || e.code === 'Space') {
     closeSpotlight();
@@ -2846,7 +2833,7 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // F1 ~ F8 切換投影片
+  // F1 ~ F9 切換投影片
   if (e.key.startsWith('F') && e.key.length === 2) {
     const fNum = parseInt(e.key[1]);
     if (fNum >= 1 && fNum <= slides.length) {
