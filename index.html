@@ -1288,7 +1288,7 @@ footer {
       </div>
 
       <!-- 右側 詳解與施力圖示 -->
-      <div class="panel" style="background: rgba(15, 23, 42, 0.95); justify-content: space-between;">
+      <div class="panel" style="background: rgba(15, 23, 42, 0.95);">
         <div class="panel-header">
           <div class="panel-title" id="point-detail-title">📍 重點一：髂後上脊 (PSIS) 施術要領</div>
           <div class="panel-tag" id="point-detail-tag">按鍵 [1]</div>
@@ -1311,100 +1311,6 @@ footer {
             </div>
           </div>
 
-          <!-- 俯視動態示意（橫式放大版）：患者趴臥姿態 + 骨盆歪斜→回正動畫 + 施力點與方向
-               說明：主體圖形（床、人形剪影、骨架動畫、標記點、箭頭線）統一包在同一個
-               transform="translate(0,250) rotate(-90)" 群組內，直接沿用原本直式座標，
-               靠群組旋轉變成橫式俯視圖（頭在左、腳在右），不需重算每個動畫關鍵影格座標。
-               箭頭文字與床邊說明文字則放在旋轉群組之外，避免文字跟著轉向而難以閱讀。 -->
-          <svg viewBox="0 0 256 206" style="width: 100%; height: 300px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid var(--border-color);">
-            <defs>
-              <marker id="force-arrow-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/>
-              </marker>
-            </defs>
-            <rect width="256" height="206" fill="transparent"/>
-            <text x="128" y="199" text-anchor="middle" fill="#64748b" font-size="11">俯視：患者趴臥於治療床（左：頭側　右：腳側）</text>
-
-            <g transform="translate(0,250) rotate(-90)">
-              <!-- 治療床 -->
-              <rect x="55" y="8" width="190" height="238" rx="20" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
-
-              <!-- 人形剪影（半透明，示意趴臥姿態） -->
-              <g fill="rgba(148,163,184,0.14)" stroke="rgba(148,163,184,0.3)" stroke-width="1.5">
-                <ellipse cx="150" cy="35" rx="18" ry="22"/>
-                <path d="M 108 65 Q 150 50 192 65 L 185 120 Q 150 132 115 120 Z"/>
-                <path d="M 115 120 Q 150 140 185 120 L 172 190 Q 150 202 128 190 Z"/>
-                <line x1="134" y1="190" x2="128" y2="236" stroke-width="7" stroke-linecap="round"/>
-                <line x1="166" y1="190" x2="172" y2="236" stroke-width="7" stroke-linecap="round"/>
-              </g>
-
-              <!-- 中軸垂直基準虛線 -->
-              <line x1="150" y1="15" x2="150" y2="240" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4"/>
-
-              <!-- 骨盆骨架漸進式動畫：大S歪斜 → 小S緩解 → 直線回正（三階段漸變，而非二元切換） -->
-              <g id="skeleton-progressive">
-                <line x1="120" y1="92" x2="178" y2="100" stroke="#ef4444" stroke-width="3.5">
-                  <animate attributeName="x1" values="120;120;121;121;122;122;120" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y1" values="92;92;94;94;96;96;92" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="x2" values="178;178;178;178;178;178;178" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y2" values="100;100;98;98;96;96;100" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="stroke" values="#ef4444;#ef4444;#eab308;#eab308;#10b981;#10b981;#ef4444" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </line>
-
-                <path fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="4,2"
-                      d="M 150 100 C 168 125, 132 150, 152 178">
-                  <animate attributeName="d" dur="7s" repeatCount="indefinite"
-                    keyTimes="0;0.12;0.30;0.42;0.60;0.85;1"
-                    values="M 150 100 C 168 125, 132 150, 152 178;
-                            M 150 100 C 168 125, 132 150, 152 178;
-                            M 150 100 C 158 125, 142 150, 150 178;
-                            M 150 100 C 158 125, 142 150, 150 178;
-                            M 150 100 C 150 125, 150 150, 150 178;
-                            M 150 100 C 150 125, 150 150, 150 178;
-                            M 150 100 C 168 125, 132 150, 152 178"/>
-                </path>
-
-                <polygon points="112,150 196,166 180,208 128,196" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.5">
-                  <animate attributeName="points" dur="7s" repeatCount="indefinite"
-                    keyTimes="0;0.12;0.30;0.42;0.60;0.85;1"
-                    values="112,150 196,166 180,208 128,196;
-                            112,150 196,166 180,208 128,196;
-                            114,155 190,163 179,205 125,199;
-                            114,155 190,163 179,205 125,199;
-                            116,160 184,160 178,202 122,202;
-                            116,160 184,160 178,202 122,202;
-                            112,150 196,166 180,208 128,196"/>
-                  <animate attributeName="stroke" values="#f59e0b;#f59e0b;#eab308;#eab308;#10b981;#10b981;#f59e0b" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="fill" values="rgba(245,158,11,0.22);rgba(245,158,11,0.22);rgba(234,179,8,0.2);rgba(234,179,8,0.2);rgba(16,185,129,0.2);rgba(16,185,129,0.2);rgba(245,158,11,0.22)" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </polygon>
-
-                <line x2="128" y2="236" stroke="#94a3b8" stroke-width="5" x1="134" y1="196">
-                  <animate attributeName="x1" values="134;134;132;132;130;130;134" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y1" values="196;196;199;199;202;202;196" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </line>
-
-                <line stroke="#94a3b8" stroke-width="5" x1="176" y1="208" x2="183" y2="236">
-                  <animate attributeName="x1" values="176;176;173;173;170;170;176" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="y1" values="208;208;205;205;202;202;208" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                  <animate attributeName="x2" values="183;183;178;178;172;172;183" keyTimes="0;0.12;0.30;0.42;0.60;0.85;1" dur="7s" repeatCount="indefinite"/>
-                </line>
-              </g>
-
-              <!-- 動態施力點標記（脈動紅點，位置隨重點切換） -->
-              <circle id="svg-mark-point" cx="118" cy="153" r="8" fill="#ef4444" stroke="#fff" stroke-width="2">
-                <animate attributeName="r" values="6.5;10;6.5" dur="1.4s" repeatCount="indefinite"/>
-              </circle>
-
-              <!-- 施力方向箭頭線（隨群組一起旋轉，箭頭文字另外置於群組外保持水平） -->
-              <g id="svg-arrow-group">
-                <animate attributeName="opacity" values="1;0.2;1" dur="0.9s" repeatCount="indefinite"/>
-                <line id="svg-arrow-line" x1="118" y1="153" x2="90" y2="180" stroke="#f59e0b" stroke-width="4" marker-end="url(#force-arrow-head)"/>
-              </g>
-            </g>
-
-            <!-- 施力方向文字標籤（置於旋轉群組外，保持水平易讀，位置由 JS 依旋轉公式換算） -->
-            <text id="svg-arrow-text" x="188" y="107" fill="#f59e0b" font-size="13" font-weight="700">施力方向 ↙</text>
-          </svg>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px;">
@@ -2014,9 +1920,6 @@ const pointDetails = [
     force: "掌根或大魚際抵住髂後上脊內側緣，順應薦骨弧度向外下方以波浪律動緩慢推送。",
     touch: "常可摸到懸崖邊之隆起硬結或骨縫落差。",
     relief: "解除同側腰臀牽拉感，即刻改善雙腿長短差。",
-    svgX: 118, svgY: 153,
-    arrowX: 146, arrowY: 180,
-    arrowText: "施力方向 ↘"
   },
   {
     title: "📍 重點二：髂後下脊 (PIIS) 施術要領",
@@ -2024,9 +1927,6 @@ const pointDetails = [
     force: "以拇指指腹或疊掌置於 PIIS 下緣，朝向前上方配合患者吐氣輕柔推送。",
     touch: "深層薦骨結節韌帶張力緊繃，常伴有壓痛點。",
     relief: "釋放薦骨下端卡鎖，減輕坐骨神經走行區張力。",
-    svgX: 138, svgY: 192,
-    arrowX: 145, arrowY: 160,
-    arrowText: "施力方向 ↑"
   },
   {
     title: "📍 重點三：大轉子 (Greater Trochanter) 施術要領",
@@ -2034,9 +1934,6 @@ const pointDetails = [
     force: "雙手掌根環抱大轉子外側，手肘打直，身體重心由外向內下方緩慢擠壓旋正。",
     touch: "大轉子明顯向外膨出，臀中肌與梨狀肌緊繃呈條索狀。",
     relief: "使股骨頭深納入髖臼，立即平衡雙下肢長短與內外旋角度。",
-    svgX: 100, svgY: 178,
-    arrowX: 130, arrowY: 165,
-    arrowText: "向內上方推入 ↗"
   },
   {
     title: "📍 重點四：坐骨 / 坐骨結節 (Ischium) 施術要領",
@@ -2044,9 +1941,6 @@ const pointDetails = [
     force: "掌根穩固扣住坐骨結節後下緣，沿人體長軸向前上方輕推，展平骨盆後部板塊。",
     touch: "臀肌深部厚實骨塊，兩側高低與深度常有顯著不對稱。",
     relief: "調整骨盆前後傾角，放鬆大腿後側膕繩肌起點。",
-    svgX: 148, svgY: 202,
-    arrowX: 152, arrowY: 172,
-    arrowText: "向前上方送 ↑"
   },
   {
     title: "📍 重點五：髂脊上端 (Iliac Crest) 施術要領",
@@ -2054,9 +1948,6 @@ const pointDetails = [
     force: "一手鎖定對側肩胛骨，另一手掌根鎖定髂脊上端，由後向前下方大面積深透推動。",
     touch: "腰方肌與腹橫肌附著處，骨脊頂部通常偏高且緊硬。",
     relief: "帶動整個髂骨板塊回旋，恢復骨盆對稱水平面。",
-    svgX: 170, svgY: 150,
-    arrowX: 148, arrowY: 178,
-    arrowText: "向前下方送 ↙"
   }
 ];
 
@@ -2080,26 +1971,6 @@ function selectPoint(num) {
   document.getElementById('point-detail-touch').textContent = d.touch;
   document.getElementById('point-detail-relief').textContent = d.relief;
 
-  // 更新 SVG 標記（施力點紅點 + 方向箭頭，部位文字標籤已移除，改以動態骨架示意）
-  const svgMark = document.getElementById('svg-mark-point');
-  const svgLine = document.getElementById('svg-arrow-line');
-  const svgArrowText = document.getElementById('svg-arrow-text');
-
-  if (svgMark) {
-    svgMark.setAttribute('cx', d.svgX);
-    svgMark.setAttribute('cy', d.svgY);
-    svgLine.setAttribute('x1', d.svgX);
-    svgLine.setAttribute('y1', d.svgY);
-    svgLine.setAttribute('x2', d.arrowX);
-    svgLine.setAttribute('y2', d.arrowY);
-
-    // 箭頭線仍在 translate(0,250) rotate(-90) 的群組內（沿用原始直式座標即可自動轉正）。
-    // 箭頭文字則獨立放在群組外以維持水平好讀，座標需依同一旋轉公式換算：
-    // 外層X = 原始arrowY，外層Y = 250 - 原始arrowX，再加上小偏移避開箭頭尖端。
-    svgArrowText.setAttribute('x', d.arrowY + 8);
-    svgArrowText.setAttribute('y', (250 - d.arrowX) + 3);
-    svgArrowText.textContent = d.arrowText;
-  }
 }
 
 function nextPoint() {
