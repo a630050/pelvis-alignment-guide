@@ -2494,6 +2494,8 @@ function animate3D() {
 
 // 設置骨盆狀態 (正常 vs 歪斜)
 function setPelvisMode(mode) {
+  // 三個模式切換時鏡頭回到原本的正面視角；「鏡頭重置」才回到指定的預設視角
+  tweenCamera(0, 0.8, 8.2, 0, 0.2, 0);
   currentPelvisState = mode;
   const tag = document.getElementById('model-status-tag');
   const btnNeutral = document.getElementById('btn-mode-neutral');
