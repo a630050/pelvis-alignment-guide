@@ -2102,7 +2102,7 @@ function init3D() {
 
   // 鏡頭初始位置與朝向：重新框取模型，確保正常態與歪斜態皆不爆版
   camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-  camera.position.set(0, 0.8, 8.2);
+  camera.position.set(3.529, 0.594, -6.453); // 預設視角（使用者指定）
 
   renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), antialias: true, alpha: false });
   renderer.setSize(width, height);
@@ -2122,7 +2122,7 @@ function init3D() {
     controls.maxPolarAngle = Math.PI / 2 + 0.2;
     controls.minDistance = 2.5;
     controls.maxDistance = 14;
-    controls.target.set(0, 0.2, 0);
+    controls.target.set(1.145, 0.086, 1.399);
   }
 
   // 光照系統：中性自然象牙柔光 + 半球環境光 + 輪廓冷光 + 投影陰影
@@ -2660,7 +2660,7 @@ function triggerReductionAnimation() {
 
 function reset3DCamera() {
   if (!camera || !controls) return;
-  tweenCamera(0, 0.8, 8.2, 0, 0.2, 0);
+  tweenCamera(3.529, 0.594, -6.453, 1.145, 0.086, 1.399);
 }
 
 // 聚焦部位鏡頭平滑過渡
