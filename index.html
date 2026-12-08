@@ -2370,10 +2370,13 @@ function addPinMarkerWithLabel(parent, x, y, z, labelText, colorHex, offset) {
   pinGroup.add(arrow);
 
   // 獨立 Canvas 繪製之高清晰藥丸標籤 Sprite
+  // 以 4 倍解析度繪製（下方座標仍用 320×70 基準），放大鏡頭時文字才不會糊
+  const LABEL_SCALE = 4;
   const canvas = document.createElement('canvas');
-  canvas.width = 320;
-  canvas.height = 70;
+  canvas.width = 320 * LABEL_SCALE;
+  canvas.height = 70 * LABEL_SCALE;
   const ctx = canvas.getContext('2d');
+  ctx.scale(LABEL_SCALE, LABEL_SCALE);
 
   // 底色與描邊
   ctx.fillStyle = 'rgba(10, 15, 29, 0.88)';
@@ -2398,6 +2401,7 @@ function addPinMarkerWithLabel(parent, x, y, z, labelText, colorHex, offset) {
   ctx.fillText(labelText, 48, 36);
 
   const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = renderer ? renderer.capabilities.getMaxAnisotropy() : 1; // 傾斜視角時仍保持清晰
   const spriteMat = new THREE.SpriteMaterial({ map: tex, depthTest: false });
   const sprite = new THREE.Sprite(spriteMat);
   sprite.scale.set(0.42, 0.092, 1);
